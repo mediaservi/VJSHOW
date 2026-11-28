@@ -2,12 +2,12 @@
 
 Creada con pasión por **Mediaservi** para la comunidad de VJs, llega VJSHOW. Una herramienta simple, pero increíblemente potente, diseñada para que logres resultados espectaculares y ese "efecto wow" con total facilidad.
 
-Visualiza la música y déjate envolver por un espectáculo de capas reactivas en tiempo real. Úsala desde tu navegador, Smart TV o descárgatela en tu ordenador. Amplifica tus fiestas, eventos y que empiece el VJSHOW. Por fin visuales increíbles que se generan fácil junto con opciones de control y ajuste fino.
+Visualiza la música y déjate envolver por un espectáculo de capas reactivas en tiempo real. Úsala desde el navegador de tu ordenador o descárgatela en él, y llévala a cualquier tele, proyector o pantalla LED por HDMI. Amplifica tus fiestas, eventos y que empiece el VJSHOW. Por fin visuales increíbles que se generan fácil junto con opciones de control y ajuste fino.
 
 🔗 **Pruébala en vivo ahora mismo:**
 - **[vjshow.mediaservi.com](https://vjshow.mediaservi.com)**
 
-**Versión actual: v12.9**
+**Versión actual: v13.0**
 
 🎮 **¿Buscas los juegos?** Ahora tienen su propia web: **[MSGAME · msgame.mediaservi.com](https://msgame.mediaservi.com)**.
 
@@ -23,7 +23,7 @@ Icono de pestaña y de app (noviembre 2026) en el estilo de placa de la familia 
 - **Juegos con el móvil como mando:** están en MSGAME, su propia web. El botón «mediaservi GAME SYSTEM» del rack la abre.
 - **Soporte Multipantalla y Edge Blending:** Herramientas avanzadas integradas para configurar setups de proyecciones complejas.
 - **Fácil y Ajustable:** Una interfaz limpia para arrancar en segundos, pero con parámetros de ajuste fino para los más exigentes.
-- **Multiplataforma:** Úsala en tu PC/Mac, lánzala en una Smart TV o instálala como PWA.
+- **Multiplataforma:** Úsala en tu PC/Mac o instálala como PWA; la tele, el proyector o la pantalla LED, conectados por HDMI.
 
 ## 🛠️ Cómo Funciona
 
@@ -35,7 +35,17 @@ VJSHOW utiliza la Web Audio API y renderizado Canvas/WebGL para procesar las fre
 3. Selecciona tus estilos, capas y efectos.
 4. Ajusta los controles reactivos y ¡disfruta del espectáculo a pantalla completa!
 
-## 🆕 Cambios de la versión actual (v12.9)
+## Requisitos mínimos
+
+- **Ordenador o portátil:** Windows 10/11, macOS o Linux con Chrome o Edge al día; 8 GB de RAM; gráfica con WebGL 2 (vale la integrada). Para salidas 4K o varias pantallas, procesador de 2019 o posterior (Intel Core i5 de 8.ª generación, AMD Ryzen 5 o Apple M1).
+- **En una tele, un proyector o una pantalla LED:** conecta el ordenador por HDMI y úsala solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para VJSHOW.
+
+## 🆕 Cambios de la versión actual (v13.0)
+- **Requisitos mínimos** en la ayuda de la app (es/en/ca) y en este README.
+- **Fuera las referencias a Smart TV, Google TV y webOS:** VJSHOW se usa desde un ordenador y la tele, el proyector o la pantalla LED van por HDMI. Las teclas del mando se explican sin atarlas a un sistema de tele.
+- Caché nueva del modo feria (`vjshow-feria-v13.0`).
+
+## Cambios de la v12.9
 - **Accesos directos** al final de la ventana de ayuda e información: la dirección de VJSHOW (`vjshow.mediaservi.com`) con su nombre (se abre al tocarlo), la dirección escrita entera y un botón **Copiar**. En español, inglés y catalán.
 - Caché nueva del modo feria (`vjshow-feria-v12.9`).
 
@@ -392,7 +402,7 @@ Este proyecto es de código abierto y se distribuye bajo la licencia **GNU GPL v
 Esto significa que eres libre de usar, modificar y distribuir VJSHOW (incluso en eventos comerciales), siempre y cuando cualquier versión modificada que distribuyas mantenga el código abierto bajo esta misma licencia.
 
 ---
-*VJSHOW v12.9 2026 es un proyecto hecho con ⚙ by [mediaservi.com](https://mediaservi.com)*
+*VJSHOW v13.0 2026 es un proyecto hecho con ⚙ by [mediaservi.com](https://mediaservi.com)*
 
 ## Aviso
 
