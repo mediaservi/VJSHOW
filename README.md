@@ -7,14 +7,14 @@ Visualiza la música y déjate envolver por un espectáculo de capas reactivas e
 🔗 **Pruébala en vivo ahora mismo:**
 - **[vjshow.mediaservi.com](https://vjshow.mediaservi.com)**
 
-**Versión actual: v13.0**
+**Versión actual: v13.1**
 
 🎮 **¿Buscas los juegos?** Ahora tienen su propia web: **[MSGAME · msgame.mediaservi.com](https://msgame.mediaservi.com)**.
 
 
 ## Icono
 
-Icono de pestaña y de app (noviembre 2026) en el estilo de placa de la familia AVHUB: placa con degradado negro a morado, filete negro y sombra verde, con el isotipo de la app. El logo de la cabecera no cambia.
+Icono de pestaña y de app: el isotipo original de la app, con su color. El icono en estilo de placa de noviembre de 2026 se retiró el 29-11-2026 por decisión de Josep.
 
 ## 🚀 Características Clave
 
@@ -44,6 +44,9 @@ VJSHOW utiliza la Web Audio API y renderizado Canvas/WebGL para procesar las fre
 - **Requisitos mínimos** en la ayuda de la app (es/en/ca) y en este README.
 - **Fuera las referencias a Smart TV, Google TV y webOS:** VJSHOW se usa desde un ordenador y la tele, el proyector o la pantalla LED van por HDMI. Las teclas del mando se explican sin atarlas a un sistema de tele.
 - Caché nueva del modo feria (`vjshow-feria-v13.0`).
+
+## Cambios de la v13.1
+- **Icono de pestaña y de app:** vuelve el isotipo original con su color. Se retira el icono en estilo de placa de noviembre.
 
 ## Cambios de la v12.9
 - **Accesos directos** al final de la ventana de ayuda e información: la dirección de VJSHOW (`vjshow.mediaservi.com`) con su nombre (se abre al tocarlo), la dirección escrita entera y un botón **Copiar**. En español, inglés y catalán.
