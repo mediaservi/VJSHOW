@@ -7,7 +7,7 @@ Visualiza la música y déjate envolver por un espectáculo de capas reactivas e
 🔗 **Pruébala en vivo ahora mismo:**
 - **[vjshow.mediaservi.com](https://vjshow.mediaservi.com)**
 
-**Versión actual: v15.2**
+**Versión actual: v15.3**
 
 🎮 **¿Buscas los juegos?** Ahora tienen su propia web: **[MSGAME · msgame.mediaservi.com](https://msgame.mediaservi.com)**.
 
@@ -44,6 +44,18 @@ VJSHOW utiliza la Web Audio API y renderizado Canvas/WebGL para procesar las fre
 - **Requisitos mínimos** en la ayuda de la app (es/en/ca) y en este README.
 - **Fuera las referencias a Smart TV, Google TV y webOS:** VJSHOW se usa desde un ordenador y la tele, el proyector o la pantalla LED van por HDMI. Las teclas del mando se explican sin atarlas a un sistema de tele.
 - Caché nueva del modo feria (`vjshow-feria-v13.0`).
+
+## Cambios de la v15.3
+
+- **Teclas por familia:**
+  - AUTO (SUAVE, ANIMADO, LOCO y DROP, y el AUTO de la cabecera) en ámbar;
+  - MODO DE SHOW (NORMAL, CHILL, HARD, MINIMALISTA y SORPRÉNDEME) en azul.
+  
+  Desaparece el rótulo «AUTO» de la columna derecha.
+- **Menús de la pantalla central sin aspecto de tecla:** opciones planas con borde fino. El aspecto de tecla queda solo para el rack.
+- **Con MilkDrop encendido, ya no se marca ningún estilo de VJSHOW** en la lista.
+- **Rótulo de estado en una sola línea:** ya no empuja el bloque de audio.
+- **STOP más pequeño:** cabe entero junto a FIESTA en todos los tamaños.
 
 ## Cambios de la v15.2
 

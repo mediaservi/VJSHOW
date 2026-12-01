@@ -1306,8 +1306,25 @@ html:not([data-app=msgame]) #dashTab5{display:none!important}
     .tmidi{display:none;align-self:center;font:800 .5rem/1 var(--f);letter-spacing:.12em;color:#7c858c;padding:.2rem .25rem;border:1px solid #2a2f33;border-radius:.2rem}
     .tmidi.on{display:inline-block;color:var(--g);border-color:#1f5a00;box-shadow:0 0 6px rgba(86,247,0,.35)}
     .vubox .ttl .stbpm{margin-left:0}
+    /* v15.3 · teclas por familia: AUTO en ámbar, MODO DE SHOW en azul; sin el rótulo «AUTO» en la columna derecha */
+    .autorow>span{display:none!important}.autorow,body.pro .autorow{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+    .autorow .btn,#btnAuto,#btnDropNow{background:linear-gradient(180deg,#6a4a12,#3e2a07)!important;border-color:#1c1203!important;color:#ffd28a!important;box-shadow:0 2px 0 #0d0f10,0 3px 6px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,215,140,.35)!important}
+    .autorow .btn.on,#btnAuto.pri,#btnAuto.on{color:#fff3d6!important;border-color:#ffb02e!important;box-shadow:0 2px 0 #0d0f10,0 0 10px rgba(255,176,46,.55),inset 0 0 7px rgba(255,176,46,.3)!important}
+    .autorow .btn.on::before{background:#ffb02e!important;box-shadow:0 0 6px #ffb02e!important}
+    .showbox .grid-auto>[data-mode]{background:linear-gradient(180deg,#24485e,#142b3a)!important;border-color:#071219!important;color:#bfe6ff!important;box-shadow:0 2px 0 #0d0f10,0 3px 6px rgba(0,0,0,.55),inset 0 1px 0 rgba(170,220,255,.3)!important}
+    .showbox .grid-auto>[data-mode].on{color:#fff!important;border-color:#4fc3ff!important;box-shadow:0 2px 0 #0d0f10,0 0 10px rgba(79,195,255,.5),inset 0 0 7px rgba(79,195,255,.25)!important}
+    .showbox .grid-auto>[data-mode].on::before{background:#4fc3ff!important;box-shadow:0 0 6px #4fc3ff!important}
+    /* v15.3 · menús de la pantalla central: sin aspecto de tecla (eso queda para el rack) */
+    #tabScroll .btn{background:rgba(255,255,255,.035)!important;border:1px solid rgba(255,255,255,.1)!important;box-shadow:none!important;border-radius:.3rem!important;text-shadow:none!important;color:#d9e1e7!important;font-weight:600}
+    #tabScroll .btn:hover{background:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.22)!important;filter:none}
+    #tabScroll .btn:active{transform:none;background:rgba(255,255,255,.12)!important}
+    #tabScroll .btn.on,#tabScroll .btn.pri,#tabScroll .shader-btn.ring-2{background:rgba(86,247,0,.1)!important;border-color:rgba(86,247,0,.55)!important;color:var(--g)!important;box-shadow:none!important}
+    #tabScroll .btn.rst{background:transparent!important;border-color:transparent!important;color:#9aa6ae!important}#tabScroll .btn.rst:hover{color:#fff!important}
+    #tabScroll .advbtn{border-style:dashed!important;color:#ffd36b!important}
+    body.milkon #tabScroll .shader-btn.ring-2{background:rgba(255,255,255,.035)!important;border-color:rgba(255,255,255,.1)!important;color:#d9e1e7!important}
+    .lcd{min-width:0;overflow:hidden;flex-wrap:nowrap!important}.lcd .stname{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1 1 auto}.lcd .stsrc{flex:none}
     /* v14.9 · fila FIESTA + STOP, chapa grabada con la versión siempre visible */
-    .wizrow{display:flex;gap:.45rem;align-items:stretch;flex:0 1 3.6rem;min-height:2.2rem}.wizrow .stepbtn{flex:1 1 0!important;width:auto!important;min-width:0!important;min-height:0!important}.wizrow .stopbtn{width:2.6rem;height:2.6rem;align-self:center}
+    .wizrow{display:flex;gap:.45rem;align-items:stretch;flex:0 1 3.6rem;min-height:2.2rem}.wizrow .stepbtn{flex:1 1 0!important;width:auto!important;min-width:0!important;min-height:0!important}.wizrow .stopbtn{width:2.15rem;height:2.15rem;min-width:0;align-self:center;margin-right:.22rem;border-width:.14rem;box-shadow:0 0 0 .1rem #8f1416,0 .15rem .35rem rgba(0,0,0,.65),inset 0 .2rem .4rem rgba(255,255,255,.28),inset 0 -.25rem .4rem rgba(0,0,0,.45)}.wizrow .stopbtn span{font-size:.52rem}
     .stopbtn{flex:none;aspect-ratio:1;height:100%;max-height:3.8rem;min-width:2.3rem;border-radius:50%;cursor:pointer;display:grid;place-items:center;padding:0;border:.18rem solid #5e0a0a;
       background:radial-gradient(circle at 50% 38%,#e0383a 0,#b81618 45%,#7a0708 100%);box-shadow:0 0 0 .14rem #8f1416,0 .2rem .45rem rgba(0,0,0,.65),inset 0 .25rem .5rem rgba(255,255,255,.28),inset 0 -.3rem .5rem rgba(0,0,0,.45)}
     .stopbtn span{font:900 .62rem/1 var(--f);letter-spacing:.06em;color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.6)}
@@ -3817,7 +3834,7 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '15.2';
+    const APP_VERSION = '15.3';
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
     function initCredits() { try { document.getElementById('plateVer').textContent = APP_VERSION; } catch (e) {} 
       pintaCreditos(); if (window.AVCREDITO) window.AVCREDITO.alCambiar(pintaCreditos);
@@ -4780,7 +4797,7 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
       const save = () => { try { localStorage.setItem(LS, JSON.stringify({ on, cur })); } catch (e) {} };
       const ld = u => new Promise((res, rej) => { if (document.querySelector(`script[src="${u}"]`)) return res(); const sc = document.createElement('script'); sc.src = u; sc.onload = res; sc.onerror = () => rej(new Error(u)); document.head.appendChild(sc); });
       const short = n => String(n || '').replace(/\s*\(.*?\)\s*/g, ' ').replace(/\s+-\s+/g, ' · ').trim().slice(0, 60);
-      function ui() { const t = document.getElementById('milkOn'); if (t) t.checked = on; const n = document.getElementById('milkName'); if (n) n.textContent = on ? (cur ? short(cur) : (loading ? '…' : '—')) : '—'; document.querySelectorAll('.milkbtn').forEach(b => b.disabled = !on); }
+      function ui() { document.body.classList.toggle('milkon', on); const t = document.getElementById('milkOn'); if (t) t.checked = on; const n = document.getElementById('milkName'); if (n) n.textContent = on ? (cur ? short(cur) : (loading ? '…' : '—')) : '—'; document.querySelectorAll('.milkbtn').forEach(b => b.disabled = !on); }
       async function boot() {
         if (vis) return true; if (!loading) loading = (async () => {
           await ld('lib/butterchurn.min.js'); await ld('lib/butterchurnPresets.min.js');
