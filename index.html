@@ -1306,6 +1306,13 @@ html:not([data-app=msgame]) #dashTab5{display:none!important}
     .tmidi{display:none;align-self:center;font:800 .5rem/1 var(--f);letter-spacing:.12em;color:#7c858c;padding:.2rem .25rem;border:1px solid #2a2f33;border-radius:.2rem}
     .tmidi.on{display:inline-block;color:var(--g);border-color:#1f5a00;box-shadow:0 0 6px rgba(86,247,0,.35)}
     .vubox .ttl .stbpm{margin-left:0}
+    /* v13.7 · bloque de audio: una aguja VU (nivel general) + LED grandes de 16 bandas a su lado; sin barras de colores repetidas */
+    .vuwrap{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) auto}
+    .vuwrap #rackVU{width:100%;height:100%;min-height:3rem;max-height:none;align-self:stretch;border-radius:.3rem;background:#070908;box-shadow:0 0 0 1px #000,inset 0 0 6px rgba(0,0,0,.8)}
+    #vuR{display:none!important}
+    .vubox>.vuwrap{flex:1 1 auto;min-height:3.9rem;max-height:9rem}
+    @media (min-width:821px) and (max-height:820px){#pipAside{gap:.4rem}.showbox{padding:.35rem .5rem;gap:.25rem}.showbox .grid-auto{gap:.22rem}.showbox .btn{min-height:1.5rem;padding-top:.1rem;padding-bottom:.1rem}.vubox{gap:.3rem;padding:.35rem .5rem}.vubox .tprow .btn{min-height:1.6rem}}
+    .meters{display:none!important}
     #tempoCard .tprow .btn{min-height:2.4rem;font-size:.74rem}
     #cardWiz{display:none!important}
     #btnWiz{min-height:2.2rem!important;flex:none!important}
@@ -1784,7 +1791,7 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
         <div class="hint pipinfo"><span id="fpsCounter">60 FPS</span><span id="outputInfo">OUTPUT</span></div></div>
         <div class="prevbox" id="prevBox"><div class="ttl"><span><i class="prevdot" aria-hidden="true"></i>Monitor previo</span><em id="prevTag" class="ptag" data-noi18n></em></div><div class="prevscr"><video id="prevVid" muted playsinline loop hidden></video><img id="prevImg" alt="" hidden><p id="prevMsg" class="pmsg"></p></div><div class="prevfoot"><span id="prevName" data-noi18n>—</span><button id="prevTake" class="btn tv-focusable pri" hidden><span>▶ Al live</span></button></div></div>
         <div class="showbox" id="showBox"><div class="ttl"><span>Modo de SHOW</span></div><div class="grid-auto"><button class="btn tv-focusable" data-mode="normal"><span>NORMAL</span></button><button class="btn tv-focusable" data-mode="chill"><span>CHILL</span></button><button class="btn tv-focusable" data-mode="hard"><span>HARD</span></button><button class="btn tv-focusable" data-mode="minimal"><span>MINIMALISTA</span></button><button id="btnAutobot" class="btn tv-focusable" data-mode="autobot"><span>AUTOBOT</span></button><button class="btn tv-focusable" data-mode="surprise"><span>SORPRÉNDEME</span></button></div><p class="hint showhint">NORMAL: equilibrado · CHILL: suave y lento · HARD: golpes y máxima energía · MINIMALISTA: solo la capa Estilo · AUTOBOT: se adapta solo a la música · SORPRÉNDEME: combinación al azar.</p></div>
-        <div class="vubox"><div class="ttl"><span>Audio</span><span id="stBpm" class="stbpm">124 BPM</span></div><div class="vuwrap"><canvas id="vuL" class="vua" width="160" height="96" aria-hidden="true"></canvas><button id="btnSound" class="sndbtn tv-focusable" aria-pressed="true" title="Sonido ON / OFF (F10 o N)"><i class="sndled" aria-hidden="true"></i><b aria-hidden="true">🔊</b><span>SONIDO</span><em>ON</em></button><canvas id="vuR" class="vua" width="160" height="96" aria-hidden="true"></canvas></div><canvas id="rackVU" width="300" height="60" aria-hidden="true"></canvas></div>
+        <div class="vubox"><div class="ttl"><span>Audio</span><span id="stBpm" class="stbpm">124 BPM</span></div><div class="vuwrap"><canvas id="vuL" class="vua" width="160" height="96" aria-hidden="true"></canvas><canvas id="rackVU" width="300" height="60" aria-hidden="true"></canvas><button id="btnSound" class="sndbtn tv-focusable" aria-pressed="true" title="Sonido ON / OFF (F10 o N)"><i class="sndled" aria-hidden="true"></i><b aria-hidden="true">🔊</b><span>SONIDO</span><em>ON</em></button></div><canvas id="vuR" class="vua" width="160" height="96" aria-hidden="true" hidden></canvas></div>
         <div class="lcd"><span id="stStyle" class="stname">—</span><span id="stSrc" class="stsrc">Sintético</span><span id="stRec" class="hidden strec">● REC</span></div>
       </aside>
     </main>
@@ -3766,7 +3773,7 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '13.6';
+    const APP_VERSION = '13.7';
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
     function initCredits() { try { document.getElementById('plateVer').textContent = APP_VERSION; } catch (e) {}
       pintaCreditos(); if (window.AVCREDITO) window.AVCREDITO.alCambiar(pintaCreditos);
@@ -5195,14 +5202,14 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
         L('ldAudio', isMicActive || (audioEl && !audioEl.paused)); L('ldBeat', audioMetrics.beatHit || audioMetrics.beatDetected); L('ldAuto', autoMode || !!(window.AUTOX && AUTOX.on)); try { L('ldOut', IM.isOn()); } catch (e) {} L('ldRec', rec && rec.state === 'recording');
         if (vu.offsetParent === null) return;
         const W = Math.max(60, Math.round(vu.clientWidth)), H = Math.max(24, Math.round(vu.clientHeight)); if (vu.width !== W || vu.height !== H) { vu.width = W; vu.height = H; }
-        const B = audioMetrics.bands, n = 24, bw = W / n, rows = Math.max(6, Math.floor(H / 6)), sh = H / rows, mu = !!window.APP_MUTED; vx.clearRect(0, 0, W, H);
+        const B = audioMetrics.bands, n = 16, bw = W / n, rows = Math.max(8, Math.min(16, Math.floor(H / 6))), sh = H / rows, mu = !!window.APP_MUTED; vx.clearRect(0, 0, W, H);
         { let l = 0, r = 0; const m = B.length || 1; if (!mu) { for (let k = 0; k < m; k++) { const b = B[k] || 0; if (k < m * .3) l = Math.max(l, b); else r = Math.max(r, b); } }
           const tl = Math.min(1.04, l * 1.05), tr = Math.min(1.04, r * 1.15); NDL.L += (tl - NDL.L) * (tl > NDL.L ? .45 : .14); NDL.R += (tr - NDL.R) * (tr > NDL.R ? .45 : .14);
-          NDL.pL = NDL.L > .93 ? 1 : NDL.pL * .9; NDL.pR = NDL.R > .93 ? 1 : NDL.pR * .9; needle('vuL', NDL.L, 'L'); needle('vuR', NDL.R, 'R'); }
+          NDL.pL = NDL.L > .93 ? 1 : NDL.pL * .9; NDL.pR = NDL.R > .93 ? 1 : NDL.pR * .9; needle('vuL', Math.max(NDL.L, NDL.R), ''); NDL.pL = Math.max(NDL.pL, NDL.pR); }
         for (let i = 0; i < n; i++) {
           let v = 0; const a = Math.floor(i * B.length / n), b = Math.floor((i + 1) * B.length / n); if (!mu) for (let k = a; k < b; k++) v = Math.max(v, B[k] || 0);
           v = Math.min(1, v); peak[i] = Math.max(v, peak[i] - .012); const lit = Math.round(v * rows), pk = Math.min(rows - 1, Math.round(peak[i] * rows));
-          for (let r = 0; r < rows; r++) { const f = r / rows; vx.fillStyle = r < lit ? (f > .82 ? '#ff4a2a' : f > .62 ? '#ffd23f' : '#56f700') : (r === pk && pk > 0 ? '#d9ffd0' : '#121810'); vx.fillRect(i * bw + 1, H - (r + 1) * sh + 1, bw - 2, sh - 2); }
+          for (let r = 0; r < rows; r++) { const f = r / rows; vx.fillStyle = r < lit ? (f > .82 ? '#ff4a2a' : f > .62 ? '#ffd23f' : '#56f700') : (r === pk && pk > 0 ? '#d9ffd0' : '#121810'); vx.fillRect(i * bw + 1.5, H - (r + 1) * sh + 1, bw - 3, sh - 2); }
         }
       }
       requestAnimationFrame(vuDraw);
