@@ -7,7 +7,7 @@ Visualiza la música y déjate envolver por un espectáculo de capas reactivas e
 🔗 **Pruébala en vivo ahora mismo:**
 - **[vjshow.mediaservi.com](https://vjshow.mediaservi.com)**
 
-**Versión actual: v16.2**
+**Versión actual: v16.3**
 
 🎮 **¿Buscas los juegos?** Ahora tienen su propia web: **[MSGAME · msgame.mediaservi.com](https://msgame.mediaservi.com)**.
 
@@ -44,6 +44,11 @@ VJSHOW utiliza la Web Audio API y renderizado Canvas/WebGL para procesar las fre
 - **Requisitos mínimos** en la ayuda de la app (es/en/ca) y en este README.
 - **Fuera las referencias a Smart TV, Google TV y webOS:** VJSHOW se usa desde un ordenador y la tele, el proyector o la pantalla LED van por HDMI. Las teclas del mando se explican sin atarlas a un sistema de tele.
 - Caché nueva del modo feria (`vjshow-feria-v13.0`).
+
+## Cambios de la v16.3
+
+- **El móvil como rack funciona aunque el móvil esté en 4G y el ordenador en otra red:** si el enlace directo no pasa o no llegan datos, el móvil cambia solo a un relevo por servidor (MQTT sobre WebSocket con brókers públicos y canal de nombre aleatorio; solo viajan las órdenes y el estado del rack). Pone «Conectado · por servidor».
+- **El móvil solo dice «Conectado» cuando ya le llega el estado del ordenador.** Antes podía decirlo y quedarse en blanco.
 
 ## Cambios de la v16.2
 
