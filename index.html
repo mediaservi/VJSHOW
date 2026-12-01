@@ -1306,12 +1306,19 @@ html:not([data-app=msgame]) #dashTab5{display:none!important}
     .tmidi{display:none;align-self:center;font:800 .5rem/1 var(--f);letter-spacing:.12em;color:#7c858c;padding:.2rem .25rem;border:1px solid #2a2f33;border-radius:.2rem}
     .tmidi.on{display:inline-block;color:var(--g);border-color:#1f5a00;box-shadow:0 0 6px rgba(86,247,0,.35)}
     .vubox .ttl .stbpm{margin-left:0}
+    /* v14.4 · aguja VU, SONIDO y MIC en la columna izquierda; a la derecha, LED a todo el ancho */
+    .sidevu{display:flex;flex-direction:column;gap:.4rem;padding:.45rem;border-radius:.45rem;background:#0c0e0f;border:.18rem solid #17191b;box-shadow:0 0 0 1px #000,inset 0 0 12px rgba(0,0,0,.8);margin-top:auto}
+    .sidevu #vuL{width:100%;height:auto;aspect-ratio:5/3;display:block;border-radius:.3rem}
+    .svkeys{display:grid;grid-template-columns:1fr 1fr;gap:.35rem}.svkeys>*{width:100%!important;min-width:0!important}
+    .svkeys .sndbtn{min-height:2.6rem;padding:.25rem .2rem}.svkeys .sndbtn span{font-size:.55rem}
+    .svkeys .svkey{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem;min-height:2.6rem;padding:.25rem .2rem;font-size:.55rem;letter-spacing:.06em}.svkeys .svkey .livebars{display:none}.svkeys .svkey .lbl{white-space:nowrap}
+    @media (min-width:821px){#pipAside .vuwrap{grid-template-columns:minmax(0,1fr)!important}#pipAside .vuwrap #rackVU{min-height:3.6rem}}
+    @media (min-width:821px) and (max-height:820px){.sidevu{gap:.3rem;padding:.35rem}.svkeys .sndbtn,.svkeys .svkey{min-height:2.2rem}#pipAside .vuwrap #rackVU{min-height:2.8rem}}
     /* v14.2 · INFO */
     #tabContent18 .fam{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin-top:.4rem}#tabContent18 .fam a{min-height:3rem;display:grid;place-items:center;padding:.5rem;border-radius:.4rem;background:linear-gradient(180deg,#2a2e32,#1f2326);border:1px solid #0e1011;box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}#tabContent18 .fam .fi{display:none!important}#tabContent18 .fam .fl{display:block!important;max-height:1.6rem;width:auto}#tabContent18 .infob{grid-template-columns:1fr}
     /* v14.1 · una sola interfaz */
     .modesw{display:none!important}
     body.pro #tabScroll>[id^="tabContent"]:not(.adv) .card.pro-only{display:none!important}
-    body.pro .strip[data-l="directo"]:not(.on){display:none!important}
     .advbar{display:flex;justify-content:center;padding:.4rem 0 .2rem;grid-column:1/-1;width:100%}.advbtn{min-width:12rem}
     /* v13.9 · rack en el móvil */
     #rackPhone{position:fixed;inset:0;z-index:99999;overflow-y:auto;-webkit-overflow-scrolling:touch;background:linear-gradient(180deg,#3a4046,#24282c);color:var(--ink,#e9eef2);padding:max(.7rem,env(safe-area-inset-top)) .7rem 1.2rem;font-family:var(--f);display:flex;flex-direction:column;gap:.55rem}
@@ -1333,7 +1340,7 @@ html:not([data-app=msgame]) #dashTab5{display:none!important}
     .vuwrap{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) auto}
     .vuwrap #rackVU{width:100%;height:100%;min-height:3rem;max-height:none;align-self:stretch;border-radius:.3rem;background:#070908;box-shadow:0 0 0 1px #000,inset 0 0 6px rgba(0,0,0,.8)}
     #vuR{display:none!important}
-    .vubox>.vuwrap{flex:1 1 auto;min-height:3.9rem;max-height:9rem}
+    .vubox>.vuwrap{flex:1 1 auto;min-height:3rem;max-height:8rem}
     @media (min-width:821px) and (max-height:820px){#pipAside{gap:.4rem}.showbox{padding:.35rem .5rem;gap:.25rem}.showbox .grid-auto{gap:.22rem}.showbox .btn{min-height:1.5rem;padding-top:.1rem;padding-bottom:.1rem}.vubox{gap:.3rem;padding:.35rem .5rem}.vubox .tprow .btn{min-height:1.6rem}}
     .meters{display:none!important}
     #tempoCard .tprow .btn{min-height:2.4rem;font-size:.74rem}
@@ -2195,7 +2202,7 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
       const PG = [['Formato de salida', 'Salidas por pantalla', 'Contenido de cada pantalla', 'Salida avanzada'], ['Distribución', 'Edge blending'], ['Corrección de salida'], ['Warping']];
       kids.forEach(c => { const t = tt(c), i = PG.findIndex(p => p.some(x => t.indexOf(x) === 0)); if (i >= 0) c.dataset.pg = i; });
     })();
-    const FLOW = [{ tabs: [['Audio', 1], ['Pantallas', 9, 0, 0], ['Mezcla', 9, 1, 1], ['Corrección', 9, 1, 2], ['Mapeo', 9, 1, 3], ['Entradas', 10, 1]] }, { tabs: [['Estilo', 2], ['Fondos', 3], ['Media', 6], ['Directo', 11, 1], ['Figuras', 4], ['Objetos', 5], ['Texto', 12], ['Color y FX', 7], ['Orden', 13, 1]] }, { tabs: [['Control', 8], ['Luces', 15]] }, { tabs: [['Info', 18]] }, { tabs: [['Juegos', 14]] }];
+    const FLOW = [{ tabs: [['Audio', 1], ['Pantallas', 9, 0, 0], ['Mezcla', 9, 1, 1], ['Corrección', 9, 1, 2], ['Mapeo', 9, 1, 3], ['Entradas', 10, 1]] }, { tabs: [['Estilo', 2], ['Fondos', 3], ['Media', 6], ['Directo', 11], ['Objetos', 5], ['Texto', 12], ['Color y FX', 7], ['Orden', 13, 1]] }, { tabs: [['Control', 8], ['Luces', 15]] }, { tabs: [['Info', 18]] }, { tabs: [['Juegos', 14]] }];
     const MSFLOW = { tabs: [['Pantallas', 9, 0, 0], ['Mezcla', 9, 0, 1], ['Corrección', 9, 0, 2], ['Mapeo', 9, 0, 3], ['Audio', 1]] };   // MSGAME: Ajustes
     const TTi = k => { try { return I18N.T(k); } catch (e) { return k; } };
     function switchDashboardTab(n, k, pgi) {
@@ -3799,7 +3806,7 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '14.3';
+    const APP_VERSION = '14.4';
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
     function initCredits() { try { document.getElementById('plateVer').textContent = APP_VERSION; } catch (e) {}
       pintaCreditos(); if (window.AVCREDITO) window.AVCREDITO.alCambiar(pintaCreditos);
@@ -5228,18 +5235,19 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
       try { mq.addEventListener('change', () => { placeShow(); reset(); soon(); }); } catch (e) { mq.addListener(() => { placeShow(); reset(); soon(); }); }
       addEventListener('resize', soon); if (document.fonts && document.fonts.ready) document.fonts.ready.then(soon);
       // mezclador: cada capa con su botón ON y su fader de opacidad; master con blackout y freeze
-      const STR = [['estilo', 'layer1'], ['fondos', 'layer2'], ['loops', 'layer5'], ['directo', 'layer6'], ['figuras', 'layer3'], ['objetos', 'layer4'], ['texto', 'layer7']], mx = $('mixer');
-      mx.innerHTML = STR.map(([id, a]) => `<div class="strip${id === 'directo' ? ' pro-only' : ''}" data-l="${id}"><div class="srow"><button class="sbtn tv-focusable" data-a="${a}"><i class="led"></i><span>${LAYERS[a][1]}</span></button><button class="sgo tv-focusable" data-go="${id}" title="${LAYERS[a][1]}: ajustes" aria-label="${LAYERS[a][1]}: ajustes">⚙️</button></div><div class="srow"><input type="range" min="0" max="100" value="100" class="tv-focusable" data-sop="${id}" aria-label="${LAYERS[a][1]}"><kbd data-noi18n>${(bindings[a] && bindings[a][0]) || ''}</kbd></div></div>`).join('')
+      const STR = [['estilo', 'layer1'], ['fondos', 'layer2'], ['loops', 'layer5'], ['directo', 'layer6'], ['objetos', 'layer4'], ['texto', 'layer7']], mx = $('mixer');   /* v14.4 · FIGURAS va dentro de OBJETOS y DIRECTO siempre en el rack de capas */
+      mx.innerHTML = STR.map(([id, a]) => `<div class="strip" data-l="${id}"><div class="srow"><button class="sbtn tv-focusable" data-a="${a}"><i class="led"></i><span>${LAYERS[a][1]}</span></button><button class="sgo tv-focusable" data-go="${id}" title="${LAYERS[a][1]}: ajustes" aria-label="${LAYERS[a][1]}: ajustes">⚙️</button></div><div class="srow"><input type="range" min="0" max="100" value="100" class="tv-focusable" data-sop="${id}" aria-label="${LAYERS[a][1]}"><kbd data-noi18n>${(bindings[a] && bindings[a][0]) || ''}</kbd></div></div>`).join('')
         + '<div class="strip master"><div class="mrow"><span class="sname" data-noi18n>MASTER</span><b id="mxV" data-noi18n>100 %</b><button id="mxReset" class="sgo tv-focusable" title="Restablecer" aria-label="Restablecer">↺</button></div><input type="range" id="mxMaster" min="0" max="100" value="100" class="tv-focusable" aria-label="Master"><div class="mrow"><button id="mxBlack" class="sbtn tv-focusable"><i class="led"></i><span>Blackout</span></button><button id="mxFreeze" class="sbtn tv-focusable"><i class="led"></i><span>Freeze</span></button></div></div>';
       const fill = r => r.style.setProperty('--v', ((r.value - r.min) / ((r.max - r.min) || 1)).toFixed(4));
-      const GO = { estilo: 2, fondos: 3, loops: 6, directo: 11, figuras: 4, objetos: 5, texto: 12 };
+      const GO = { estilo: 2, fondos: 3, loops: 6, directo: 11, figuras: 5, objetos: 5, texto: 12 };
       mx.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
         if (b.dataset.go) { if (!isHUDVisible) toggleHUD(); switchDashboardTab(2, GO[b.dataset.go]); return; }
         if (b.id === 'mxReset') { STR.forEach(([id]) => LAY.setOp(id, 1)); LAY.save(); setVal('vjMaster', 100); if ($('btnBlack').classList.contains('on')) $('btnBlack').click(); if ($('btnFreeze').classList.contains('on')) $('btnFreeze').click(); try { LAY.ui(); } catch (x) {} sync(); showToast('Mixer restablecido'); return; }
+        if (b.dataset.a === 'layer4') { const on = !($('layerObjetos').checked || $('layerGente').checked); if ($('layerObjetos').checked !== on) runAction('layer4'); if ($('layerGente').checked !== on) runAction('layer3'); sync(); return; }
         if (b.dataset.a) runAction(b.dataset.a); else if (b.id === 'mxBlack') $('btnBlack').click(); else if (b.id === 'mxFreeze') $('btnFreeze').click(); sync(); });
-      mx.addEventListener('input', e => { const r = e.target; if (r.dataset.sop) { LAY.setOp(r.dataset.sop, r.value / 100); LAY.save(); } else if (r.id === 'mxMaster') setVal('vjMaster', r.value); fill(r); sync(); });
+      mx.addEventListener('input', e => { const r = e.target; if (r.dataset.sop) { LAY.setOp(r.dataset.sop, r.value / 100); if (r.dataset.sop === 'objetos') LAY.setOp('figuras', r.value / 100); LAY.save(); } else if (r.id === 'mxMaster') setVal('vjMaster', r.value); fill(r); sync(); });
       function sync() {
-        STR.forEach(([id, a]) => { const st = mx.querySelector(`[data-l="${id}"]`), c = $(LAYERS[a][0]), r = st.querySelector('input'); st.classList.toggle('on', !!(c && c.checked));
+        STR.forEach(([id, a]) => { const st = mx.querySelector(`[data-l="${id}"]`), c = $(LAYERS[a][0]), r = st.querySelector('input'); st.classList.toggle('on', !!(c && c.checked) || (id === 'objetos' && $('layerGente').checked));
           if (document.activeElement !== r) { const v = Math.round((LAY.op[id] === undefined ? 1 : LAY.op[id]) * 100); if (+r.value !== v) r.value = v; } fill(r); });
         const m = $('mxMaster'), vm = $('vjMaster'); if (vm && document.activeElement !== m && m.value !== vm.value) m.value = vm.value; fill(m); $('mxV').textContent = (vm ? vm.value : 100) + ' %';
         $('mxBlack').classList.toggle('on', $('btnBlack').classList.contains('on')); $('mxFreeze').classList.toggle('on', $('btnFreeze').classList.contains('on'));
@@ -8557,6 +8565,7 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
        ========================================================================== */
     { const PRO = { 1: ['Ritmo'], 2: ['Parámetros', 'Escala de velocidad'], 3: ['Parámetros'], 4: ['Movimiento', 'Trayectoria', 'Efectos de la capa', 'Mezcla'], 5: ['Movimiento', 'Trayectoria'], 6: ['Parámetros', 'Ocultar', 'Calidad', 'Dirección'], 7: ['Efectos'], 8: ['Cue list', 'Archivo de show'], 9: ['Salida avanzada', 'Distribución', 'Edge', 'Salidas', 'Corrección', 'Warping'], 12: ['Ajustes avanzados del texto'], 10: ['MIDI', 'Reglas', 'Moduladores'], 11: ['Directo'] };
       for (const [id, arr] of Object.entries(PRO)) document.querySelectorAll('#tabContent' + id + ' .ttl').forEach(t => { if (arr.some(a => t.textContent.trim().startsWith(a))) (t.closest('.card') || t.parentElement).classList.add('pro-only'); }); }
+    { const f = document.getElementById('tabContent4'), o = document.getElementById('tabContent5'); if (f && o) [...f.children].forEach(c => o.appendChild(c)); }   // v14.4 · FIGURAS dentro de la pestaña OBJETOS
     function applyMode() { const p = $('chkPro').checked; document.body.classList.toggle('pro', p); $('engS').classList.toggle('on', !p); $('engP').classList.toggle('on', p); IM.apply(); switchDashboardTab(curStep); }
     $('chkPro').addEventListener('change', applyMode);
     const ADV = (() => {   // v14.1 · «Avanzado ▸» al final de cada pestaña que tiene tarjetas de nivel experto
@@ -9185,6 +9194,16 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
         if (k === 'help') { const x = $('btnHelp'); if (x) x.click(); } else if (k === 'rack') { try { MRACK.open(); } catch (er) { const x = $('btnRack'); if (x) x.click(); } } else if (k === 'wiz') { const x = $('wizGo'); if (x) { switchDashboardTab(3, 8); setTimeout(() => x.click(), 120); } } });
       return h; })();
 
+    /* v14.4 · (Josep, 01-12-2026) la aguja VU, SONIDO ON/OFF y MIC ON/OFF van en la columna izquierda, sobre los testigos; el bloque AUDIO de la derecha queda para los LED, el BPM y el TAP */
+    (() => { if (ES_MSG) return; const nav = $('stepNav'), leds = nav && nav.querySelector('.leds'), vw = document.querySelector('#pipAside .vuwrap'); if (!leds || !vw) return;
+      const P = document.createElement('div'); P.className = 'sidevu'; P.innerHTML = '<div class="svkeys"></div>'; leds.before(P);
+      const nd = $('vuL'), snd = $('btnSound'), mic = $('btnAudioToggle'), K = P.querySelector('.svkeys'), home = mic && mic.parentElement, mark = document.createComment('mic'); if (home) home.insertBefore(mark, mic);
+      const mq = matchMedia('(max-width:820px),(max-height:500px),(orientation:portrait) and (max-width:1100px)');
+      const place = () => { const side = !mq.matches; P.style.display = side ? '' : 'none';
+        if (side) { if (nd.parentElement !== P) P.insertBefore(nd, K); if (snd.parentElement !== K) K.appendChild(snd); if (mic && mic.parentElement !== K) K.appendChild(mic); if (mic) mic.classList.add('svkey'); }
+        else { if (nd.parentElement !== vw) vw.prepend(nd); if (snd.parentElement !== vw) vw.appendChild(snd); if (mic && mic.parentElement !== home) mark.after(mic); if (mic) mic.classList.remove('svkey'); } };
+      place(); try { mq.addEventListener('change', place); } catch (e) { mq.addListener(place); } })();
+
     /* v13.9 · EL MÓVIL COMO RACK: QR en la cabecera; con un móvil conectado, la pantalla 1 queda solo con el show (Josep, 01-12-2026) */
     const MRACK = window.MRACK = (() => {
       const Q = new URLSearchParams(location.search), RID = Q.get('rack'), esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -9193,7 +9212,7 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
       // ---------- ANFITRIÓN (la pantalla 1) ----------
       let peer = null, conns = [], hidHud = false, box = null, tick = 0;
       const strip = l => document.querySelector(`#mixer .strip[data-l="${l}"]`);
-      function state() { const lay = [...document.querySelectorAll('#mixer .strip[data-l]')].filter(st => st.offsetParent !== null || st.dataset.l !== 'directo').filter(st => !st.classList.contains('pro-only') || document.body.classList.contains('pro')).map(st => { const r = st.querySelector('input[type=range]'); return { l: st.dataset.l, n: T8(LN[st.dataset.l] || st.dataset.l), on: st.classList.contains('on'), v: r ? +r.value : 100 }; });
+      function state() { const lay = [...document.querySelectorAll('#mixer .strip[data-l]')].map(st => { const r = st.querySelector('input[type=range]'); return { l: st.dataset.l, n: T8(LN[st.dataset.l] || st.dataset.l), on: st.classList.contains('on'), v: r ? +r.value : 100 }; });
         let sc = []; try { sc = loadScenes().map((o, i) => o ? [i, o.name || T8('Escena') + ' ' + (i + 1)] : null).filter(Boolean).slice(0, 8); } catch (e) {}
         const mm = $('mxMaster'); return { t: 'st', bpm: Math.round(params.bpm || 0), style: ($('stStyle') || {}).textContent || '', auto: !!(window.AUTOX && AUTOX.on), an: window.AUTOX ? AUTOX.name() : '', bo: !!VJ_MASTER.bo, fr: !!VJ_MASTER.fr, m: mm ? +mm.value : 100, lay, milk: !!(window.MILK && MILK.on), mn: window.MILK ? MILK.name : '', sc, hud: isHUDVisible, lang: (window.I18N && I18N.lang) || '' }; }
       const send = () => { const st = state(); conns = conns.filter(c => c.open); conns.forEach(c => { try { c.send(st); } catch (e) {} }); };
@@ -9229,7 +9248,7 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
         } catch (e) { showToast(e.message); } }
       if (!RID) {
         setInterval(() => { if (conns.length) { if (++tick % 2 === 0) look(); send(); } }, 500);
-        const hb = $('btnAudioToggle'); if (hb && !ES_MSG) { const b = document.createElement('button'); b.id = 'btnRack'; b.className = 'btn ibtn tv-focusable'; b.title = 'Controlar con el móvil'; b.setAttribute('aria-label', 'Controlar con el móvil'); b.innerHTML = '<span aria-hidden="true" style="font-size:1rem;line-height:1">📱</span>'; hb.after(b); b.addEventListener('click', open); }
+        const hb = $('btnAudioToggle'); if (hb && !ES_MSG) { const b = document.createElement('button'); b.id = 'btnRack'; b.className = 'btn ibtn tv-focusable'; b.title = 'Controlar con el móvil'; b.setAttribute('aria-label', 'Controlar con el móvil'); b.innerHTML = '<span aria-hidden="true" style="font-size:1rem;line-height:1">📱</span>'; ($('btnOper') && $('btnOper').closest('.hdr') ? $('btnOper') : hb).after(b); b.addEventListener('click', open); }
         return { open, act, state };
       }
       // ---------- MÓVIL (?rack=ID) ----------
