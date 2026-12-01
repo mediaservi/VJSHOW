@@ -1306,6 +1306,7 @@ html:not([data-app=msgame]) #dashTab5{display:none!important}
     .tmidi{display:none;align-self:center;font:800 .5rem/1 var(--f);letter-spacing:.12em;color:#7c858c;padding:.2rem .25rem;border:1px solid #2a2f33;border-radius:.2rem}
     .tmidi.on{display:inline-block;color:var(--g);border-color:#1f5a00;box-shadow:0 0 6px rgba(86,247,0,.35)}
     .vubox .ttl .stbpm{margin-left:0}
+    .vjtitle{position:relative}.vjver{position:absolute;right:.1rem;top:100%;margin-top:.1rem;font:800 .6rem/1 var(--f);letter-spacing:.2em;color:#1c2024;text-shadow:0 1px 0 rgba(255,255,255,.28),0 -1px 0 rgba(0,0,0,.55);pointer-events:none;white-space:nowrap}
     /* v14.4 · aguja VU, SONIDO y MIC en la columna izquierda; a la derecha, LED a todo el ancho */
     .sidevu{display:flex;flex-direction:column;gap:.4rem;padding:.45rem;border-radius:.45rem;background:#0c0e0f;border:.18rem solid #17191b;box-shadow:0 0 0 1px #000,inset 0 0 12px rgba(0,0,0,.8);margin-top:auto}
     .sidevu #vuL{width:100%;height:auto;aspect-ratio:5/3;display:block;border-radius:.35rem;border:.2rem solid #15120e;box-sizing:border-box;box-shadow:0 0 0 1px #000,0 0 0 .28rem #2b2a28,0 0 0 calc(.28rem + 1px) #000,0 .35rem .8rem rgba(0,0,0,.75),0 0 1.2rem rgba(255,190,90,.12)}
@@ -3807,9 +3808,9 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '14.5';
+    const APP_VERSION = '14.6';
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
-    function initCredits() { try { document.getElementById('plateVer').textContent = APP_VERSION; } catch (e) {}
+    function initCredits() { try { document.getElementById('plateVer').textContent = APP_VERSION; } catch (e) {} try { const h = document.querySelector('.hdr .vjtitle'); if (h && !h.querySelector('.vjver')) { const v = document.createElement('small'); v.className = 'vjver'; v.textContent = 'v' + APP_VERSION; h.appendChild(v); } } catch (e) {}   // v14.6 · versión grabada en la chapa, bajo el logo
       pintaCreditos(); if (window.AVCREDITO) window.AVCREDITO.alCambiar(pintaCreditos);
     }
 
