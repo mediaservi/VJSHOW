@@ -3423,7 +3423,7 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
     let autoMode = false;
     function setAutoMode(on, quiet) {
       autoMode = on;
-      ['randomPeople','randomObjects','randomShader','randomBackgrounds','randomShaderTrack'].forEach(id => { const x = document.getElementById(id); if (x) x.checked = on; });
+      if (on) ['randomPeople','randomObjects','randomShader','randomBackgrounds','randomShaderTrack'].forEach(id => { const x = document.getElementById(id); if (x) x.checked = true; });   /* v15.6 · al apagar (o al pasar a ANIMADO, LOCO o DROP) ya no se quitan el aleatorio de estilo y fondos ni el cambio por canción */
       syncFineTuneParams();
       document.getElementById('lblAuto').innerText = 'Modo Auto: ' + (on ? 'ON' : 'OFF');
       document.getElementById('btnAuto').classList.toggle('pri', on);
@@ -3835,7 +3835,7 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '15.5';
+    const APP_VERSION = '15.6';
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
     /* v15.4 · AUTO va junto a LIVE, a su izquierda: las teclas cuadradas quedan agrupadas (Josep, 01-12-2026) */
     (() => { const a = document.getElementById('btnAuto'), l = document.getElementById('btnHideHUD'); if (a && l && l.parentElement) l.before(a); })();
@@ -5373,14 +5373,14 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
        y TEXTO con frases de bienvenida al azar; FIGURAS y OBJETOS apagadas. Se aplica una vez en cada navegador: después manda lo que cada uno guarde */
     /* v15.1 · capas al arrancar (Josep, 01-12-2026, 23:27): ESTILO (MilkDrop en aleatorio) + FONDOS (aleatorio) + MEDIA (VJ LOOPS al 40 %) + TEXTO (frases base con efectos aleatorios).
        El resto, apagado. Se aplica una vez por navegador (marca 3); después manda lo que cada uno guarde */
-    function startDefaults() { let v = null; try { v = localStorage.getItem('VJSHOW_DEF_V'); } catch (e) {} if (v === '3' || ES_MSG) return;
-      setVal('shaderEnabled', true); setVal('randomShader', true); setVal('layerFondos', true); setVal('randomBackgrounds', true); setVal('layerGente', false); setVal('layerObjetos', false);
+    function startDefaults() { let v = null; try { v = localStorage.getItem('VJSHOW_DEF_V'); } catch (e) {} if (v === '4' || ES_MSG) return;
+      setVal('shaderEnabled', true); setVal('randomShader', true); setVal('randomShaderTrack', true); setVal('layerFondos', true); setVal('randomBackgrounds', true); setVal('layerGente', false); setVal('layerObjetos', false);
       try { if ($('chkLive').checked) setVal('chkLive', false); } catch (e) {}
       try { setVal('loopSource', 'yt'); const ls = $('loopList'); const o = ls && [...ls.options].find(x => /VJ LOOPS/i.test(x.textContent)); if (o) setVal('loopList', o.value); } catch (e) {}
       setVal('loopShuffle', true); setVal('chkLoops', true); try { LAY.setOp('loops', .4); LAY.save(); } catch (e) {}
       setVal('txtInput', TXT_JOSEP); setVal('txtShuf', true); setVal('txtRand', true); setVal('txtRandMove', true); setVal('chkTexto', true);
       try { MILK.set(true); } catch (e) {}
-      try { localStorage.setItem('VJSHOW_DEF_V', '3'); } catch (e) {} try { saveSettings(); } catch (e) {} }
+      try { localStorage.setItem('VJSHOW_DEF_V', '4'); } catch (e) {} try { saveSettings(); } catch (e) {} }
     function resetTextDefaults() { let v = null; try { v = localStorage.getItem('VJSHOW_TXT_V'); } catch (e) {} if (v === '2') return;
       let lg = 'es'; try { lg = (localStorage.getItem('VJSHOW_LANG') || navigator.language || 'es').slice(0, 2).toLowerCase(); } catch (e) {}
       const D = { txtInput: TXT_JOSEP, txtStyle: 'subtitle', txtColor: 'blanco', txtSize: 7, txtSpeed: 40, txtY: 88, txtX: 50, txtDir: 'rtl', txtMove: 'auto', txtCycle: 8, txtGlow: false, txtBeat: false, txtRand: false, txtRandMove: false };
@@ -8888,7 +8888,7 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
         document.querySelectorAll('[data-auto]').forEach(k => { const a = on && k.dataset.auto === level; k.classList.toggle('on', a); k.setAttribute('aria-pressed', String(a)); }); }
       function set(l, quiet) {
         if (l === 'off' || !LV.includes(l)) { on = false; setAutoMode(false, true); if (MOODS.auto) MOODS.stop(); document.querySelectorAll('[data-mode="autobot"]').forEach(b => b.classList.remove('on')); }
-        else { level = l; on = true; LS8('VJSHOW_AUTO_LVL', l); if (l === 'suave') { if (MOODS.auto) MOODS.stop(); setAutoMode(true, true); } else { setAutoMode(false, true); MOODS.start(l); } }
+        else { level = l; on = true; LS8('VJSHOW_AUTO_LVL', l); try { if (!$('randomShaderTrack').checked) setVal('randomShaderTrack', true); } catch (e) {}   /* v15.6 · con AUTO, cambiar al detectar canción nueva siempre activado (Josep) */ if (l === 'suave') { if (MOODS.auto) MOODS.stop(); setAutoMode(true, true); } else { setAutoMode(false, true); MOODS.start(l); } }
         LS8('VJSHOW_AUTO_ON', on ? level : 'off'); paint(); try { saveSettings(); } catch (e) {}
         if (!quiet) showToast(on ? 'AUTO · ' + T8(NAME[level]) + ': ' + T8(HELP[level]) : T8('AUTO desactivado'));
       }
