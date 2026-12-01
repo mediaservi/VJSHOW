@@ -1,5 +1,5 @@
 /* VJSHOW · service worker del «modo feria»: guarda la app, las imágenes, las fuentes y las librerías para usarla sin internet */
-const CACHE = 'vjshow-feria-v14.4';   // v14.4
+const CACHE = 'vjshow-feria-v14.5';   // v14.5
 const CDN = /(^|\.)(fonts\.googleapis\.com|fonts\.gstatic\.com|unpkg\.com|cdnjs\.cloudflare\.com)$/;
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
