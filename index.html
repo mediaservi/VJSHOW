@@ -3899,7 +3899,7 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '17.4';
+    const APP_VERSION = '17.5';
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
     /* v15.4 · AUTO va junto a LIVE, a su izquierda: las teclas cuadradas quedan agrupadas (Josep, 01-12-2026) */
     (() => { const a = document.getElementById('btnAuto'), l = document.getElementById('btnHideHUD'); if (a && l && l.parentElement) l.before(a); })();
@@ -9377,10 +9377,15 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
       const T = { es: ['⚠ AVISO DE FOTOSENSIBILIDAD', 'VJSHOW muestra destellos, estrobos, patrones y cambios rápidos de luz y color. En un pequeño porcentaje de personas pueden provocar crisis epilépticas u otras molestias, incluso sin antecedentes.', 'Si tú o alguien del público notáis mareo, visión alterada, espasmos o desorientación, dejad de mirar la pantalla y apagad los destellos (BLACKOUT o el estrobo en Color y FX). Avisa al público cuando proyectes en un evento.', 'No volver a mostrar en este equipo', 'ENTENDIDO'],
         en: ['⚠ PHOTOSENSITIVITY WARNING', 'VJSHOW shows flashes, strobes, patterns and rapid changes of light and colour. In a small percentage of people they can trigger epileptic seizures or other discomfort, even with no previous history.', 'If you or anyone in the audience feels dizzy, has altered vision, twitching or disorientation, stop looking at the screen and turn the flashes off (BLACKOUT, or the strobe in Color and FX). Warn your audience when you project at an event.', 'Do not show again on this device', 'UNDERSTOOD'],
         ca: ['⚠ AVÍS DE FOTOSENSIBILITAT', 'VJSHOW mostra flaixos, estrobos, patrons i canvis ràpids de llum i color. En un petit percentatge de persones poden provocar crisis epilèptiques o altres molèsties, fins i tot sense antecedents.', 'Si tu o algú del públic noteu mareig, visió alterada, espasmes o desorientació, deixeu de mirar la pantalla i apagueu els flaixos (BLACKOUT o l’estrobo a Color i FX). Avisa el públic quan projectis en un esdeveniment.', 'No ho tornis a mostrar en aquest equip', 'ENTESOS'] };
-      let l = 'es'; try { l = String(localStorage.getItem('VJSHOW_LANG') || document.documentElement.lang || navigator.language || 'es').slice(0, 2).toLowerCase(); } catch (e) {} const t = T[l] || T.es, nat = !!T[l], ni = nat ? ' data-noi18n' : '';   // v17.4 · idioma guardado; los idiomas no nativos lo traducen como el resto de la app
+      let l = 'es'; try { l = String(localStorage.getItem('VJSHOW_LANG') || document.documentElement.lang || navigator.language || 'es').slice(0, 2).toLowerCase(); } catch (e) {} const nat = !!T[l], ni = ' data-noi18n'; let t = T[l] || T.en, fix = null;   /* v17.5 · idioma guardado; en los no nativos sale en inglés y se traduce el primero, sin esperar al resto de la interfaz (Josep, euskera) */
+      if (!nat) { try { const c = JSON.parse(localStorage.getItem('VJSHOW_EPI_' + l) || 'null'); if (c && c.length === 5) t = c; else fix = l; } catch (e) { fix = l; } }
       const ov = document.createElement('div'); ov.id = 'epiWarn'; ov.setAttribute('role', 'alertdialog'); ov.setAttribute('aria-modal', 'true');
       ov.innerHTML = '<div class="epibox"><h2' + ni + '>' + t[0] + '</h2><p' + ni + '>' + t[1] + '</p><p' + ni + '>' + t[2] + '</p><label class="tog"><input type="checkbox" id="epiNo" class="tv-focusable"><span class="sw"></span><span' + ni + '>' + t[3] + '</span></label><button class="btn pri tv-focusable" id="epiOk"><span' + ni + '>' + t[4] + '</span></button></div>';
       document.body.appendChild(ov); const ok = $('epiOk'); setTimeout(() => { try { ok.focus(); } catch (e) {} }, 50);
+      if (fix) (async () => { try { const tl = { zh: 'zh-CN', he: 'iw' }[fix] || fix, r = await fetch('https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=' + tl + '&dt=t&q=' + encodeURIComponent(T.en.join('\n'))); if (!r.ok) return;
+        const j = await r.json(), o = (j[0] || []).map(x => x[0] || '').join('').split('\n').map(x => x.trim()); if (o.length !== 5 || o.some(x => !x)) return; if (!/^⚠/.test(o[0])) o[0] = '⚠ ' + o[0].replace(/^⚠\s*/, '');
+        try { localStorage.setItem('VJSHOW_EPI_' + fix, JSON.stringify(o)); } catch (e) {} const box = ov.querySelector('.epibox'); if (!box) return;
+        box.querySelector('h2').textContent = o[0]; const ps = box.querySelectorAll('p'); ps[0].textContent = o[1]; ps[1].textContent = o[2]; box.querySelector('label span[data-noi18n]').textContent = o[3]; box.querySelector('#epiOk span').textContent = o[4]; } catch (e) {} })();
       ok.addEventListener('click', () => { try { if ($('epiNo').checked) localStorage.setItem('VJSHOW_EPI_OK', '1'); } catch (e) {} ov.remove(); }); })();
 
     /* v13.9 · EL MÓVIL COMO RACK: QR en la cabecera; con un móvil conectado, la pantalla 1 queda solo con el show (Josep, 01-12-2026) */
