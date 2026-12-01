@@ -7,7 +7,7 @@ Visualiza la música y déjate envolver por un espectáculo de capas reactivas e
 🔗 **Pruébala en vivo ahora mismo:**
 - **[vjshow.mediaservi.com](https://vjshow.mediaservi.com)**
 
-**Versión actual: v15.8**
+**Versión actual: v16.0**
 
 🎮 **¿Buscas los juegos?** Ahora tienen su propia web: **[MSGAME · msgame.mediaservi.com](https://msgame.mediaservi.com)**.
 
@@ -44,6 +44,19 @@ VJSHOW utiliza la Web Audio API y renderizado Canvas/WebGL para procesar las fre
 - **Requisitos mínimos** en la ayuda de la app (es/en/ca) y en este README.
 - **Fuera las referencias a Smart TV, Google TV y webOS:** VJSHOW se usa desde un ordenador y la tele, el proyector o la pantalla LED van por HDMI. Las teclas del mando se explican sin atarlas a un sistema de tele.
 - Caché nueva del modo feria (`vjshow-feria-v13.0`).
+
+## Cambios de la v16.0
+
+- **Cambios de fondo fluidos.** En aleatorio, cada cambio usa al azar uno de estos tres fundidos:
+  - **suave:** el fondo nuevo aparece poco a poco;
+  - **aditivo:** con un destello de luz a mitad del cambio;
+  - **orgánico:** el fondo nuevo crece desde un punto, con el borde difuso.
+- **Arreglo:** al acabar el fundido, el fondo ya no vuelve un instante al anterior. El aleatorio por tiempo ya no corta en seco.
+
+## Cambios de la v15.9
+
+- **Mosaico grande «Fondos del show»:** en la pestaña Fondos ocupa el hueco libre de la derecha, con miniaturas grandes y una casilla ✓ en cada una.
+- **Los fondos nuevos llegan a todos los navegadores:** la lista de fondos se pide primero al servidor y se borran las copias guardadas de versiones anteriores. Antes, en algunos navegadores seguían saliendo solo los 10 de serie.
 
 ## Cambios de la v15.8
 
