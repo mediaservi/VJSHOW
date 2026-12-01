@@ -1307,13 +1307,13 @@ html:not([data-app=msgame]) #dashTab5{display:none!important}
     .tmidi.on{display:inline-block;color:var(--g);border-color:#1f5a00;box-shadow:0 0 6px rgba(86,247,0,.35)}
     .vubox .ttl .stbpm{margin-left:0}
     /* v14.9 · fila FIESTA + STOP, chapa grabada con la versión siempre visible */
-    .wizrow{display:flex;gap:.45rem;align-items:stretch;flex:0 1 3.6rem;min-height:2.2rem}.wizrow .stepbtn{flex:1 1 auto!important;min-width:0;min-height:0!important}
+    .wizrow{display:flex;gap:.45rem;align-items:stretch;flex:0 1 3.6rem;min-height:2.2rem}.wizrow .stepbtn{flex:1 1 0!important;width:auto!important;min-width:0!important;min-height:0!important}.wizrow .stopbtn{width:2.6rem;height:2.6rem;align-self:center}
     .stopbtn{flex:none;aspect-ratio:1;height:100%;max-height:3.8rem;min-width:2.3rem;border-radius:50%;cursor:pointer;display:grid;place-items:center;padding:0;border:.18rem solid #5e0a0a;
       background:radial-gradient(circle at 50% 38%,#e0383a 0,#b81618 45%,#7a0708 100%);box-shadow:0 0 0 .14rem #8f1416,0 .2rem .45rem rgba(0,0,0,.65),inset 0 .25rem .5rem rgba(255,255,255,.28),inset 0 -.3rem .5rem rgba(0,0,0,.45)}
     .stopbtn span{font:900 .62rem/1 var(--f);letter-spacing:.06em;color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.6)}
     .stopbtn:active{transform:translateY(1px);box-shadow:0 0 0 .14rem #8f1416,0 .1rem .25rem rgba(0,0,0,.6),inset 0 .3rem .6rem rgba(0,0,0,.4)}
     body:not(.party) .stopbtn{filter:saturate(.35) brightness(.6)}.stopbtn:focus-visible{outline:2px solid var(--g);outline-offset:2px}
-    @media (min-width:821px) and (min-height:501px){#stepNav>.plate{display:block!important;flex:none;margin:auto 0 .1rem}#stepNav>.plate~.sidevu{margin-top:0}#stepNav>.plate img{height:1.35rem}}
+    @media (min-width:821px) and (min-height:501px){#stepNav>.plate{display:block!important;flex:none;margin:auto 0 .1rem}#stepNav>.plate~.sidevu{margin-top:0}#stepNav>.plate{width:100%;padding:.2rem 0}#stepNav>.plate img{height:auto;width:100%;max-width:100%;margin:0 auto .15rem}#stepNav>.plate small{font-size:.85rem;letter-spacing:.3em;text-align:center}}
     .rkico{width:1.15rem;height:1.15rem;flex:none}#btnRack{padding-top:0;padding-bottom:0}#btnRack .rkico{width:1.75rem;height:1.75rem;margin:-.25rem}
     .vjtitle{position:relative}.vjver{position:absolute;right:.1rem;top:100%;margin-top:.1rem;font:800 .6rem/1 var(--f);letter-spacing:.2em;color:#1c2024;text-shadow:0 1px 0 rgba(255,255,255,.28),0 -1px 0 rgba(0,0,0,.55);pointer-events:none;white-space:nowrap}
     /* v14.4 · aguja VU, SONIDO y MIC en la columna izquierda; a la derecha, LED a todo el ancho */
@@ -3483,7 +3483,7 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
 
     function updateStatus() {
       const set = (id, t) => { const e = document.getElementById(id); if (e) e.innerText = t; };
-      set('stStyle', PRESET_NAMES[params.shaderPreset] || params.shaderPreset); set('stBpm', params.bpm + ' BPM'); set('stSrc', audioSrcName || 'Sintético');
+      set('stStyle', window.MILK && MILK.on && MILK.name ? 'MilkDrop · ' + String(MILK.name).replace(/\s*\(.*?\)\s*/g, ' ').trim().slice(0, 40) : (PRESET_NAMES[params.shaderPreset] || params.shaderPreset)); set('stBpm', params.bpm + ' BPM'); set('stSrc', audioSrcName || 'Sintético');
       const r = document.getElementById('stRec'); if (r) r.classList.toggle('hidden', !rec);
     }
     document.getElementById('btnAudioMic2').addEventListener('click', setupMicrophoneInput);
@@ -3817,7 +3817,7 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '15.1';
+    const APP_VERSION = '15.2';
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
     function initCredits() { try { document.getElementById('plateVer').textContent = APP_VERSION; } catch (e) {} 
       pintaCreditos(); if (window.AVCREDITO) window.AVCREDITO.alCambiar(pintaCreditos);
