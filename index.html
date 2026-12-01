@@ -3128,6 +3128,7 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
       updateRandomCycles(now);
       if (window.GAME3D && (++G3SKIP % 3)) return;   // con un juego 3D a pantalla completa, el visual de fondo se dibuja a 1/3 para dejar GPU al juego
 
+      if (VJ_MASTER.fr) return;   // v16.5 · FREEZE de verdad: la imagen se queda quieta (no se vuelve a pintar)
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       // Capas en el orden elegido (Contenido › Orden); las posteriores a Media van al lienzo frontal
@@ -3850,7 +3851,7 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
         p = new YT.Player(h, { host: 'https://www.youtube-nocookie.com', width: '100%', height: '100%', videoId: it.id, playerVars: pv, events: { onReady: e => { e.target.mute(); e.target.playVideo(); place(); say(it); }, onError: () => setTimeout(next, 400), onStateChange: e => { if (e.data === 0) next(); } } }); }
       function stop() { try { p && p.destroy(); } catch (e) {} p = null; if (box) { box.innerHTML = ''; box.style.display = 'none'; } }
       setInterval(() => { if (!p) return; place(); if (params.shaderPreset !== lastP) { const f = lastP === null; lastP = params.shaderPreset; if (!f) { next(); return; } } if (Date.now() - t0 > 90000) next(); }, 1000);
-      return { start, stop, next, get on() { return !!p; } }; })();
+      return { start, stop, next, freeze: f => { try { if (p) f ? p.pauseVideo() : p.playVideo(); } catch (e) {} }, get on() { return !!p; } }; })();
     function placeOutput() {
       if (pipOn && isHUDVisible && !isPipMinimized && pipBox.offsetParent !== null) {
         const r = pipBox.getBoundingClientRect(), cw = parseFloat(canvas.style.width) || innerWidth, l = parseFloat(canvas.style.left) || 0, t = parseFloat(canvas.style.top) || 0;
@@ -3874,7 +3875,7 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '16.4';
+    const APP_VERSION = '16.5';
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
     /* v15.4 · AUTO va junto a LIVE, a su izquierda: las teclas cuadradas quedan agrupadas (Josep, 01-12-2026) */
     (() => { const a = document.getElementById('btnAuto'), l = document.getElementById('btnHideHUD'); if (a && l && l.parentElement) l.before(a); })();
@@ -5203,7 +5204,7 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
     const MASTERUI = { apply() { const w = $('canvasWrapper'); w.style.opacity = IM.isOn() ? 1 : (VJ_MASTER.bo ? 0 : VJ_MASTER.m * VJ_MASTER.x); $('btnBlack').classList.toggle('on', VJ_MASTER.bo); $('btnFreeze').classList.toggle('on', VJ_MASTER.fr); } };
     $('vjMaster').addEventListener('input', e => { VJ_MASTER.m = e.target.value / 100; $('vjMasterV').innerText = e.target.value + ' %'; MASTERUI.apply(); });
     const toggleBlack = () => { VJ_MASTER.bo = !VJ_MASTER.bo; MASTERUI.apply(); showToast(VJ_MASTER.bo ? 'BLACKOUT' : 'Blackout desactivado'); };
-    const toggleFreeze = () => { VJ_MASTER.fr = !VJ_MASTER.fr; MASTERUI.apply(); showToast(VJ_MASTER.fr ? 'Imagen congelada' : 'Imagen en marcha'); };
+    const toggleFreeze = () => { VJ_MASTER.fr = !VJ_MASTER.fr; MASTERUI.apply(); const f = VJ_MASTER.fr; try { if (ytPlayer) f ? ytPlayer.pauseVideo() : ytPlayer.playVideo(); } catch (e) {} try { if (lv && lv.isConnected) f ? lv.pause() : lv.play().catch(() => {}); } catch (e) {} try { const v = document.querySelector('#liveYT iframe'); if (v && window.YT) { const pl = YT.get && YT.get(v.id); if (pl) f ? pl.pauseVideo() : pl.playVideo(); } } catch (e) {} try { if (window.LIVEYT) LIVEYT.freeze(f); } catch (e) {} showToast(VJ_MASTER.fr ? 'Imagen congelada' : 'Imagen en marcha'); };
     $('btnBlack').addEventListener('click', toggleBlack); $('btnFreeze').addEventListener('click', toggleFreeze);
     addEventListener('keydown', e => { if (window.__opOn || e.ctrlKey || e.metaKey || e.altKey || (e.target.matches && e.target.matches('input,select,textarea'))) return; const k = (e.key || '').toLowerCase();
       if (k === 'b') toggleBlack(); else if (k === 'z') toggleFreeze(); else if (e.code === 'Space' && document.body.classList.contains('pro')) { e.preventDefault(); CUES.go(1); } });
