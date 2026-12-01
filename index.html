@@ -1323,7 +1323,7 @@ html:not([data-app=msgame]) #dashTab5{display:none!important}
     #rackPhone .rp-m{grid-template-columns:5rem minmax(0,1fr)!important}
     #rackPhone .rp-amb{background:linear-gradient(180deg,#6a4a12,#3e2a07)!important;color:#ffd28a!important}#rackPhone .rp-amb.on{color:#fff3d6!important;box-shadow:0 0 10px rgba(255,176,46,.55)!important}
     #rackPhone .rp-blu{background:linear-gradient(180deg,#24485e,#142b3a)!important;color:#bfe6ff!important}#rackPhone .rp-k span{min-width:0;max-width:100%;overflow:hidden;text-overflow:clip}#rackPhone .rp-blu span{font-size:clamp(.5rem,2.9vw,.72rem);letter-spacing:0}
-    @media (orientation:landscape){#rpBody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:stretch}#rackPhone .rp-lays{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    @media (orientation:landscape){#rpBody{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:stretch}#rackPhone .rp-lays{grid-template-columns:repeat(3,minmax(0,1fr))}#rackPhone .rp-lays .rp-k span{font-size:.66rem;letter-spacing:0}#rackPhone .rp-lays{gap:.25rem}#rackPhone .rp-lays .rp-lay{padding:.15rem .3rem!important}}
     #newVer{position:fixed;top:.6rem;left:50%;transform:translateX(-50%);z-index:100000;display:flex;align-items:center;gap:.6rem;padding:.45rem .55rem .45rem .9rem;border-radius:.6rem;background:linear-gradient(180deg,#3a2a08,#211603);border:1px solid #ffb02e;box-shadow:0 .4rem 1.2rem rgba(0,0,0,.7),0 0 14px rgba(255,176,46,.35);font:700 .8rem/1 var(--f);letter-spacing:.06em;color:#ffe2a8}#newVer b{color:#fff}#newVer .btn{min-height:2rem;padding:.25rem .7rem}#newVer .nvx{padding:.25rem .5rem}
     /* v15.9 · mosaico grande de FONDOS */
     @media (min-width:821px) and (min-height:501px){
@@ -3899,7 +3899,7 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '17.2';
+    const APP_VERSION = '17.3';
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
     /* v15.4 · AUTO va junto a LIVE, a su izquierda: las teclas cuadradas quedan agrupadas (Josep, 01-12-2026) */
     (() => { const a = document.getElementById('btnAuto'), l = document.getElementById('btnHideHUD'); if (a && l && l.parentElement) l.before(a); })();
