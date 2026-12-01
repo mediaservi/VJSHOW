@@ -1307,6 +1307,8 @@ html:not([data-app=msgame]) #dashTab5{display:none!important}
     .tmidi.on{display:inline-block;color:var(--g);border-color:#1f5a00;box-shadow:0 0 6px rgba(86,247,0,.35)}
     .vubox .ttl .stbpm{margin-left:0}
     #myGrid_fondos{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:.22rem;max-height:none}#myGrid_fondos .th{aspect-ratio:16/9;width:auto!important;height:auto!important}#myGrid_fondos .th img{width:100%;height:100%;object-fit:cover}
+    #myGrid_fondos .th::after{content:"✓";position:absolute;top:.12rem;left:.12rem;width:.68rem;height:.68rem;display:grid;place-items:center;border-radius:.15rem;font:900 .48rem/1 var(--f);color:#06140a;background:var(--g);box-shadow:0 0 0 1px #000,0 0 6px rgba(86,247,0,.6);pointer-events:none}
+    #myGrid_fondos .th.off::after{content:"";background:rgba(0,0,0,.55);box-shadow:0 0 0 1px rgba(255,255,255,.6)}#myGrid_fondos .th.off{opacity:.45}#myGrid_fondos .th.off img{filter:grayscale(1)}
     .showbox>.lcd{padding:.3rem .5rem;border-radius:.35rem;border:.14rem solid #17191b;box-shadow:0 0 0 1px #000,inset 0 0 10px rgba(0,0,0,.8);font-size:.7rem}
     /* v15.3 · teclas por familia: AUTO en ámbar, MODO DE SHOW en azul; sin el rótulo «AUTO» en la columna derecha */
     .autorow>span{display:none!important}.autorow,body.pro .autorow{grid-template-columns:repeat(4,minmax(0,1fr))!important}
@@ -3836,7 +3838,7 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '15.7';
+    const APP_VERSION = '15.8';
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
     /* v15.4 · AUTO va junto a LIVE, a su izquierda: las teclas cuadradas quedan agrupadas (Josep, 01-12-2026) */
     (() => { const a = document.getElementById('btnAuto'), l = document.getElementById('btnHideHUD'); if (a && l && l.parentElement) l.before(a); })();
