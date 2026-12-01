@@ -7,7 +7,7 @@ Visualiza la música y déjate envolver por un espectáculo de capas reactivas e
 🔗 **Pruébala en vivo ahora mismo:**
 - **[vjshow.mediaservi.com](https://vjshow.mediaservi.com)**
 
-**Versión actual: v14.8**
+**Versión actual: v15.0**
 
 🎮 **¿Buscas los juegos?** Ahora tienen su propia web: **[MSGAME · msgame.mediaservi.com](https://msgame.mediaservi.com)**.
 
@@ -44,6 +44,17 @@ VJSHOW utiliza la Web Audio API y renderizado Canvas/WebGL para procesar las fre
 - **Requisitos mínimos** en la ayuda de la app (es/en/ca) y en este README.
 - **Fuera las referencias a Smart TV, Google TV y webOS:** VJSHOW se usa desde un ordenador y la tele, el proyector o la pantalla LED van por HDMI. Las teclas del mando se explican sin atarlas a un sistema de tele.
 - Caché nueva del modo feria (`vjshow-feria-v13.0`).
+
+## Cambios de la v15.0
+
+- **MilkDrop cambia solo de verdad:** cualquier cambio de estilo (AUTO SUAVE, ANIMADO, LOCO o DROP, los cambios por pulsos, la secuencia o el aleatorio) salta al preset MilkDrop siguiente, sin repetir. Antes solo lo hacían algunos.
+
+## Cambios de la v14.9
+
+- **FIESTA partido en dos:** a su lado, un botón STOP rojo y redondo para terminar la fiesta. Se ve apagado cuando no hay fiesta en marcha.
+- **Versión grabada en la chapa:** vuelve la chapa con el logo y la versión grabados en la columna izquierda, encima del vúmetro. Se quita la versión del logo de color de la cabecera.
+- **Instalar y avisar de un fallo pasan a INFO** («App y avisos»), y la cabecera gana espacio.
+- **Icono del móvil más grande** dentro del mismo botón.
 
 ## Cambios de la v14.8
 
