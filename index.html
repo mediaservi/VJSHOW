@@ -1306,6 +1306,7 @@ html:not([data-app=msgame]) #dashTab5{display:none!important}
     .tmidi{display:none;align-self:center;font:800 .5rem/1 var(--f);letter-spacing:.12em;color:#7c858c;padding:.2rem .25rem;border:1px solid #2a2f33;border-radius:.2rem}
     .tmidi.on{display:inline-block;color:var(--g);border-color:#1f5a00;box-shadow:0 0 6px rgba(86,247,0,.35)}
     .vubox .ttl .stbpm{margin-left:0}
+    #myGrid_fondos{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:.22rem;max-height:none}#myGrid_fondos .th{aspect-ratio:16/9;width:auto!important;height:auto!important}#myGrid_fondos .th img{width:100%;height:100%;object-fit:cover}
     .showbox>.lcd{padding:.3rem .5rem;border-radius:.35rem;border:.14rem solid #17191b;box-shadow:0 0 0 1px #000,inset 0 0 10px rgba(0,0,0,.8);font-size:.7rem}
     /* v15.3 · teclas por familia: AUTO en ámbar, MODO DE SHOW en azul; sin el rótulo «AUTO» en la columna derecha */
     .autorow>span{display:none!important}.autorow,body.pro .autorow{grid-template-columns:repeat(4,minmax(0,1fr))!important}
@@ -2211,8 +2212,8 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
     function renderMyMedia() {
       ['fondos', 'gente', 'objetos'].forEach(cat => {
         const g = document.getElementById('myGrid_' + cat); if (!g) return;
-        const items = mediaData[cat].filter(i => i.local);
-        g.innerHTML = items.length ? items.map(it => `<div class="th ${it.active ? '' : 'off'}"><button class="pick tv-focusable" data-t="${it.id}" title="Activar o desactivar"><img src="${it.path}" alt=""></button><button class="x tv-focusable" data-d="${it.id}" title="Eliminar">✕</button></div>`).join('') : '';
+        const items = cat === 'fondos' ? mediaData[cat].slice() : mediaData[cat].filter(i => i.local);   // v15.7 · en FONDOS se ven también los de serie y los nuevos, y se pueden activar o desactivar
+        g.innerHTML = items.length ? items.map(it => `<div class="th ${it.active ? '' : 'off'}"><button class="pick tv-focusable" data-t="${it.id}" title="Activar o desactivar"><img src="${it.path}" alt="" loading="lazy"></button>${it.local ? `<button class="x tv-focusable" data-d="${it.id}" title="Eliminar">✕</button>` : ''}</div>`).join('') : '';
         g.querySelectorAll('[data-t]').forEach(b => b.addEventListener('click', () => toggleItemActive(b.dataset.t, cat)));
         g.querySelectorAll('[data-d]').forEach(b => b.addEventListener('click', () => deleteItem(b.dataset.d, cat)));
       });
@@ -3835,7 +3836,7 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '15.6';
+    const APP_VERSION = '15.7';
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
     /* v15.4 · AUTO va junto a LIVE, a su izquierda: las teclas cuadradas quedan agrupadas (Josep, 01-12-2026) */
     (() => { const a = document.getElementById('btnAuto'), l = document.getElementById('btnHideHUD'); if (a && l && l.parentElement) l.before(a); })();
