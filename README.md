@@ -7,7 +7,7 @@ Visualiza la música y déjate envolver por un espectáculo de capas reactivas e
 🔗 **Pruébala en vivo ahora mismo:**
 - **[vjshow.mediaservi.com](https://vjshow.mediaservi.com)**
 
-**Versión actual: v13.3**
+**Versión actual: v13.4**
 
 🎮 **¿Buscas los juegos?** Ahora tienen su propia web: **[MSGAME · msgame.mediaservi.com](https://msgame.mediaservi.com)**.
 
@@ -44,6 +44,12 @@ VJSHOW utiliza la Web Audio API y renderizado Canvas/WebGL para procesar las fre
 - **Requisitos mínimos** en la ayuda de la app (es/en/ca) y en este README.
 - **Fuera las referencias a Smart TV, Google TV y webOS:** VJSHOW se usa desde un ordenador y la tele, el proyector o la pantalla LED van por HDMI. Las teclas del mando se explican sin atarlas a un sistema de tele.
 - Caché nueva del modo feria (`vjshow-feria-v13.0`).
+
+## Cambios de la v13.4
+- **Las formas vuelven a moverse con la música de una pestaña (Spotify, YouTube…).** Con música muy comprimida y a todo volumen digital, el analizador se quedaba clavado arriba y efectos como el vinilo tenían todos los radios iguales y quietos.
+  - Ahora el analizador tiene margen hasta -10 dB.
+  - Con el autonivel puesto, cada banda se mide contra su propio suelo y su propio pico recientes, así que lo que mueve las formas es lo que cambia: bombo, caja y voces.
+  - En una prueba con un tema muy comprimido, los graves estaban al máximo el 77 % del tiempo; ahora, el 11 %, y se mueven de 0 a 1.
 
 ## Cambios de la v13.3
 - **Icono de la app instalada:** ficha oscura a sangre con el isotipo todo lo grande que cabe sin que el móvil lo recorte (del 80 al 85 % del lado; en la versión recortable de Android, lo que cabe en su círculo seguro).
