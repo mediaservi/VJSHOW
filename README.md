@@ -7,7 +7,7 @@ Visualiza la música y déjate envolver por un espectáculo de capas reactivas e
 🔗 **Pruébala en vivo ahora mismo:**
 - **[vjshow.mediaservi.com](https://vjshow.mediaservi.com)**
 
-**Versión actual: v13.4**
+**Versión actual: v13.5**
 
 🎮 **¿Buscas los juegos?** Ahora tienen su propia web: **[MSGAME · msgame.mediaservi.com](https://msgame.mediaservi.com)**.
 
@@ -44,6 +44,13 @@ VJSHOW utiliza la Web Audio API y renderizado Canvas/WebGL para procesar las fre
 - **Requisitos mínimos** en la ayuda de la app (es/en/ca) y en este README.
 - **Fuera las referencias a Smart TV, Google TV y webOS:** VJSHOW se usa desde un ordenador y la tele, el proyector o la pantalla LED van por HDMI. Las teclas del mando se explican sin atarlas a un sistema de tele.
 - Caché nueva del modo feria (`vjshow-feria-v13.0`).
+
+## Cambios de la v13.5
+
+- **BPM fiable:** el tempo se calcula por autocorrelación de los ataques (de 70 a 180 BPM), con suavizado y comprobación de medio y doble tempo. En las pruebas acierta con un margen de ±1 BPM.
+- **Arranque listo para la fiesta:** la primera vez que se abre, se encienden ESTILO aleatorio, FONDOS aleatorios, MEDIA con la lista VJ LOOPS (aleatoria y sin repetir) y TEXTO con cinco frases de fiesta en orden aleatorio. Lo que cambies después se respeta.
+- **Frases en orden aleatorio:** opción nueva en la capa TEXTO.
+- **Mezclador con más recorrido:** en ordenador y TV, cada fader ocupa todo el ancho de su tira y los botones pasan arriba (de 74 a 127 px a 1366×768, de 113 a 181 px a 1920×1080).
 
 ## Cambios de la v13.4
 - **Las formas vuelven a moverse con la música de una pestaña (Spotify, YouTube…).** Con música muy comprimida y a todo volumen digital, el analizador se quedaba clavado arriba y efectos como el vinilo tenían todos los radios iguales y quietos.
