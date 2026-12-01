@@ -7,7 +7,7 @@ Visualiza la música y déjate envolver por un espectáculo de capas reactivas e
 🔗 **Pruébala en vivo ahora mismo:**
 - **[vjshow.mediaservi.com](https://vjshow.mediaservi.com)**
 
-**Versión actual: v16.1**
+**Versión actual: v16.2**
 
 🎮 **¿Buscas los juegos?** Ahora tienen su propia web: **[MSGAME · msgame.mediaservi.com](https://msgame.mediaservi.com)**.
 
@@ -44,6 +44,14 @@ VJSHOW utiliza la Web Audio API y renderizado Canvas/WebGL para procesar las fre
 - **Requisitos mínimos** en la ayuda de la app (es/en/ca) y en este README.
 - **Fuera las referencias a Smart TV, Google TV y webOS:** VJSHOW se usa desde un ordenador y la tele, el proyector o la pantalla LED van por HDMI. Las teclas del mando se explican sin atarlas a un sistema de tele.
 - Caché nueva del modo feria (`vjshow-feria-v13.0`).
+
+## Cambios de la v16.2
+
+- **Shaders ISF** (en CAPAS·FX › Color y FX): 74 efectos oficiales del formato abierto ISF de VIDVOX (repositorio vidvox/ISF-Files, licencia MIT, en `isf/` con su licencia) que se aplican a toda la imagen: distorsiones, glitch, caleidoscopios, semitonos, retro, mosaicos…
+  - ◀ ▶ y «Al azar» para elegir efecto.
+  - «Reaccionar a los graves» mueve el control principal de cada efecto con el bombo.
+  - Con «Cambiar de efecto con el AUTO» salta a otro efecto en cada cambio de estilo.
+  - Motor propio mínimo, sin librerías nuevas: una pasada por efecto, sobre la imagen compuesta.
 
 ## Cambios de la v16.1
 
