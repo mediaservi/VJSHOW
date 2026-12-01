@@ -2267,15 +2267,34 @@ html:not([data-app=msgame]) #dashTab5{display:none!important}
         showToast('Escuchando la pestaña compartida. Para cambiarla pulsa de nuevo «Audio de pestaña»');
       } catch (e) { showToast('Captura cancelada o no disponible'); }
     }
-    const bpmTimes = [];
-    function autoBpm(now) {
-      if (!isMicActive || !document.getElementById('chkAutoBpm').checked || TEMPO.held() || TEMPO.clocked()) return;   // v12.8 · un solo dueño del tempo: TAP o reloj MIDI mandan sobre el audio
-      bpmTimes.push(now); if (bpmTimes.length > 12) bpmTimes.shift();
-      const iv = []; for (let i = 1; i < bpmTimes.length; i++) { const d = bpmTimes[i] - bpmTimes[i-1]; if (d > 280 && d < 1000) iv.push(d); }
-      if (iv.length < 5) return;
-      iv.sort((a, b) => a - b); let bpm = 60000 / iv[iv.length >> 1]; while (bpm < 70) bpm *= 2; while (bpm > 180) bpm /= 2;
-      bpm = Math.round(params.bpm * .7 + bpm * .3);
-      if (bpm !== params.bpm) { params.bpm = bpm; document.getElementById('sliderBpm').value = bpm; document.getElementById('lblBpmVal').innerText = bpm + ' BPM'; }
+    /* v13.5 · BPM de verdad: en vez de medir el tiempo entre «golpes» (fallaba con la música de una pestaña: contaba contratiempos y medios tiempos),
+       se guarda la envolvente de ataques de graves y medios bajos de los últimos 10 s y, cada segundo, se busca su periodo por autocorrelación (70–180 BPM),
+       con preferencia por los tempos de baile y comprobando el doble del periodo; el valor se estabiliza con la mediana de las últimas estimaciones */
+    const BPMX = { t: [], o: [], pb: 0, pl: 0, run: 0, est: [] };
+    function autoBpm() {}
+    function bpmFeed(now, b, l) {
+      const X = BPMX, o = Math.max(0, b - X.pb) + .6 * Math.max(0, l - X.pl); X.pb = b; X.pl = l; X.t.push(now); X.o.push(o);
+      while (X.t.length && now - X.t[0] > 10000) { X.t.shift(); X.o.shift(); }
+      if (now - X.run < 1000) return; X.run = now;
+      if (!document.getElementById('chkAutoBpm').checked || TEMPO.held() || TEMPO.clocked()) { X.est.length = 0; return; }
+      const T = X.t, O = X.o; if (T.length < 200 || T[T.length - 1] - T[0] < 6000) return;
+      const t0 = T[0], n = Math.floor((T[T.length - 1] - t0) / 10) + 1, x = new Float32Array(n);
+      for (let k = 0; k < T.length; k++) x[Math.min(n - 1, Math.floor((T[k] - t0) / 10))] += O[k];
+      for (let pas = 0; pas < 3; pas++) { let p0 = x[0]; for (let i = 1; i < n - 1; i++) { const c = x[i]; x[i] = .25 * p0 + .5 * c + .25 * x[i + 1]; p0 = c; } }   // suavizado: un pulso que cae entre dos muestras de 10 ms no se pierde
+      let m = 0; for (let i = 0; i < n; i++) m += x[i]; m /= n; for (let i = 0; i < n; i++) x[i] -= m;
+      const ac = L => { let r = 0; for (let i = 0; i + L < n; i++) r += x[i] * x[i + L]; return r / (n - L); };
+      const L0 = 33, L1 = 86, S = []; let best = -1, bi = 0, sum = 0;
+      // el pulso de verdad se repite también a 2, 3 y 4 tiempos (el compás); un falso pulso de 3/2 o 2/3 no
+      const sc = L => { const bpm = 6000 / L, w = Math.exp(-.5 * Math.pow(Math.log2(bpm / 122) / .6, 2)); return (ac(L) + .5 * Math.max(0, ac(Math.round(2 * L))) + .33 * Math.max(0, ac(Math.round(3 * L))) + .25 * Math.max(0, ac(Math.round(4 * L)))) * w; };
+      for (let L = L0 - 1; L <= L1 + 1; L++) S[L] = sc(L);
+      for (let L = L0; L <= L1; L++) { const v = S[L]; sum += Math.max(0, v); if (v > best) { best = v; bi = L; } }
+      if (best <= 0 || best < 2.2 * sum / (L1 - L0 + 1)) return;   // sin un pulso claro, no se toca
+      { const bj = Math.round(bi * 2 / 3); if (bj >= L0 && S[bj] > .6 * best) bi = bj; }   // un ritmo con acentos cada 3 corcheas parece ir a 2/3 del tempo: si el tempo rápido también encaja, es ese
+      const a = S[bi - 1], b0 = S[bi], c = S[bi + 1], d = a - 2 * b0 + c, off = d < 0 ? Math.max(-.5, Math.min(.5, .5 * (a - c) / d)) : 0;
+      let bpm = 6000 / (bi + off); while (bpm < 70) bpm *= 2; while (bpm > 180) bpm /= 2;
+      X.est.push(bpm); if (X.est.length > 5) X.est.shift(); if (X.est.length < 3) return;
+      const md = [...X.est].sort((p, q) => p - q)[X.est.length >> 1], nb = Math.round(md);
+      if (Math.abs(nb - params.bpm) >= 1) { params.bpm = nb; document.getElementById('sliderBpm').value = nb; document.getElementById('lblBpmVal').innerText = nb + ' BPM'; }
     }
 
     function processAudio() {
@@ -2286,6 +2305,7 @@ html:not([data-app=msgame]) #dashTab5{display:none!important}
         const hz = audioCtx.sampleRate / analyser.fftSize;
         const band = (lo, hi) => { const i0 = Math.max(1, Math.floor(lo / hz)), i1 = Math.min(dataArray.length - 1, Math.ceil(hi / hz)); let t = 0; for (let i = i0; i <= i1; i++) t += dataArray[i]; return t / ((i1 - i0 + 1) * 255); };
         const kA = AUDX.gain(analyser);   // v12.8 · autonivel de la entrada × Reactividad
+        bpmFeed(now, band(30, 150), band(150, 400));
         /* v13.4 · con el autonivel puesto, cada banda se mide contra su propio suelo y su propio pico recientes: lo que mueve las formas es lo que cambia (bombo, caja, voces), no el volumen de fondo.
            Antes, con música muy comprimida (Spotify en una pestaña) todo se quedaba al máximo y quieto. */
         const auto = !$('audAuto') || $('audAuto').checked, AG = processAudio._ag || (processAudio._ag = {}), kR = AUDX.react();
@@ -3729,7 +3749,7 @@ html:not([data-app=msgame]) #dashTab5{display:none!important}
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '13.4';
+    const APP_VERSION = '13.5';
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
     function initCredits() { try { document.getElementById('plateVer').textContent = APP_VERSION; } catch (e) {}
       pintaCreditos(); if (window.AVCREDITO) window.AVCREDITO.alCambiar(pintaCreditos);
