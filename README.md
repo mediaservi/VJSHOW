@@ -7,7 +7,7 @@ Visualiza la música y déjate envolver por un espectáculo de capas reactivas e
 🔗 **Pruébala en vivo ahora mismo:**
 - **[vjshow.mediaservi.com](https://vjshow.mediaservi.com)**
 
-**Versión actual: v16.7**
+**Versión actual: v16.9**
 
 🎮 **¿Buscas los juegos?** Ahora tienen su propia web: **[MSGAME · msgame.mediaservi.com](https://msgame.mediaservi.com)**.
 
@@ -23,6 +23,8 @@ Icono de pestaña y de app: el isotipo original de la app, con su color. El icon
 - **Juegos con el móvil como mando:** están en MSGAME, su propia web. El botón «mediaservi GAME SYSTEM» del rack la abre.
 - **Soporte Multipantalla y Edge Blending:** Herramientas avanzadas integradas para configurar setups de proyecciones complejas.
 - **Fácil y Ajustable:** Una interfaz limpia para arrancar en segundos, pero con parámetros de ajuste fino para los más exigentes.
+- **MilkDrop y Shaders ISF:** 100 presets clásicos de MilkDrop y 74 efectos ISF de licencia libre, reactivos a la música.
+- **El móvil como rack:** escaneas un QR y controlas el show desde el móvil, también en 4G.
 - **Multiplataforma:** Úsala en tu PC/Mac o instálala como PWA; la tele, el proyector o la pantalla LED, conectados por HDMI.
 
 ## 🛠️ Cómo Funciona
@@ -40,10 +42,17 @@ VJSHOW utiliza la Web Audio API y renderizado Canvas/WebGL para procesar las fre
 - **Ordenador o portátil:** Windows 10/11, macOS o Linux con Chrome o Edge al día; 8 GB de RAM; gráfica con WebGL 2 (vale la integrada). Para salidas 4K o varias pantallas, procesador de 2019 o posterior (Intel Core i5 de 8.ª generación, AMD Ryzen 5 o Apple M1).
 - **En una tele, un proyector o una pantalla LED:** conecta el ordenador por HDMI y úsala solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para VJSHOW.
 
-## 🆕 Cambios de la versión actual (v13.0)
+## Cambios de la v13.0
 - **Requisitos mínimos** en la ayuda de la app (es/en/ca) y en este README.
 - **Fuera las referencias a Smart TV, Google TV y webOS:** VJSHOW se usa desde un ordenador y la tele, el proyector o la pantalla LED van por HDMI. Las teclas del mando se explican sin atarlas a un sistema de tele.
 - Caché nueva del modo feria (`vjshow-feria-v13.0`).
+
+## Cambios de la v16.9
+
+- **Aviso legal propio de VJSHOW:** fuera los puntos de cálculos y medidas, que venían de las calculadoras. En su lugar, un aviso sobre destellos y fotosensibilidad y otro sobre los derechos de lo que se proyecta. El texto del botón rojo dice ya dónde está: en la pestaña INFO.
+- **`DISCLAIMER.md` actualizado** con los mismos puntos.
+- **Ayuda:** el crédito final ya no repite el enlace «Aviso legal», que ya está arriba como «Aviso legal completo».
+- **README:** la cabecera de versión estaba desfasada y se añaden MilkDrop, los shaders ISF y el móvil como rack a las características.
 
 ## Cambios de la v16.8
 

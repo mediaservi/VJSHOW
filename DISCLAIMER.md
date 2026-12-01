@@ -1,6 +1,6 @@
 # VJSHOW · Garantías y limitación de responsabilidad
 
-*Última revisión: 11 de noviembre de 2026. Este documento acompaña a la licencia (archivo `LICENSE`, GPL-3.0) y no la modifica.*
+*Última revisión: 2 de diciembre de 2026. Este documento acompaña a la licencia (archivo `LICENSE`, GPL-3.0) y no la modifica.*
 
 VJSHOW (visuales reactivos a la música) es software gratuito y de código abierto, hecho por una persona en su tiempo libre, sin publicidad, afiliación ni ingresos de ningún tipo. No es un producto profesional ni lo desarrolla una empresa: es un proyecto personal del autor, ajeno a su empleador, que no lo encarga, financia ni respalda.
 
@@ -8,15 +8,17 @@ VJSHOW (visuales reactivos a la música) es software gratuito y de código abier
 
 Dentro de los límites que permita la legislación aplicable, VJSHOW se ofrece «TAL CUAL» (*AS IS*) y «según disponibilidad», sin garantías expresas ni implícitas. En particular, no se garantiza que esté libre de errores, interrupciones o incompatibilidades, que esté siempre disponible ni que sirva para un fin concreto. Puede cambiar o dejar de publicarse sin previo aviso.
 
-## 2. Los resultados son orientativos
+## 2. Destellos y fotosensibilidad
 
-Los cálculos, simulaciones, conversiones, medidas, pesos, consumos, compatibilidades y recomendaciones que muestra VJSHOW son **orientativos**. No constituyen proyectos técnicos, certificaciones, cálculos estructurales homologados ni asesoramiento profesional, y no sustituyen el criterio de técnicos cualificados o profesionales competentes.
-
-Antes de usar un resultado en una instalación o en una decisión técnica o económica, **verifica los datos, los resultados y las condiciones reales** con tu propio método o con un técnico cualificado.
+Los visuales de VJSHOW pueden incluir destellos, estrobos y cambios rápidos de luz y de color. Pueden afectar a personas con epilepsia fotosensible u otras sensibilidades a la luz. Quien proyecta debe valorar si conviene avisar al público, reducir o apagar el estrobo (se puede desactivar) y evitar la exposición prolongada a pantallas muy brillantes a corta distancia.
 
 ## 3. Responsabilidad del usuario
 
-El uso de VJSHOW es voluntario y se hace bajo la responsabilidad de quien la usa, que debe cumplir la normativa aplicable (seguridad eléctrica, cargas y estructuras, aforo, propiedad intelectual de los contenidos que muestre, etc.).
+El uso de VJSHOW es voluntario y se hace bajo la responsabilidad de quien la usa, que debe cumplir la normativa aplicable. En particular:
+
+- **Contenidos:** la música, los vídeos, las imágenes, los textos y los logos que use o muestre deben ser suyos o contar con licencia, también para su comunicación pública en locales y eventos (por ejemplo, ante las entidades de gestión de derechos que correspondan).
+- **Servicios de terceros:** los vídeos, las listas y las webcams en línea los sirven sus propios servicios (por ejemplo, YouTube), con sus condiciones y su disponibilidad.
+- **Instalación:** la seguridad eléctrica de los equipos conectados, la sujeción de pantallas y proyectores y el aforo del lugar son responsabilidad de quien monta el evento.
 
 ## 4. Limitación de responsabilidad
 
