@@ -3834,8 +3834,10 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '15.3';
+    const APP_VERSION = '15.4';
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
+    /* v15.4 · AUTO va junto a LIVE, a su izquierda: las teclas cuadradas quedan agrupadas (Josep, 01-12-2026) */
+    (() => { const a = document.getElementById('btnAuto'), l = document.getElementById('btnHideHUD'); if (a && l && l.parentElement) l.before(a); })();
     function initCredits() { try { document.getElementById('plateVer').textContent = APP_VERSION; } catch (e) {} 
       pintaCreditos(); if (window.AVCREDITO) window.AVCREDITO.alCambiar(pintaCreditos);
     }
