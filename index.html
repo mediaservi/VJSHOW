@@ -1325,11 +1325,12 @@ html:not([data-app=msgame]) #dashTab5{display:none!important}
     .strip .srow:last-child{display:flex;align-items:center;gap:.3rem}
     /* v13.5 · mezclador: fader a todo el ancho de la tira (más recorrido); botones arriba */
     @media (min-width:821px) and (min-height:501px) and (orientation:landscape),(min-width:1101px) and (min-height:501px){
-      #mixer .strip{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:auto auto;gap:.3rem .25rem;align-items:center}
+      #mixer .strip{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:auto auto;gap:.3rem .2rem;align-items:center}
       #mixer .strip .srow{display:contents}
-      #mixer .strip .sbtn{grid-column:1;grid-row:1;padding:.25rem .3rem;gap:.3rem;letter-spacing:.04em}
-      #mixer .strip .sgo{grid-column:2;grid-row:1;width:1.7rem;padding:0;font-size:.75rem;align-self:stretch}
-      #mixer .strip .slk{grid-column:3;grid-row:1;width:1.35rem;height:auto;align-self:stretch}
+      #mixer .strip .sbtn{grid-column:1;grid-row:1;padding:.25rem .3rem;gap:.25rem;letter-spacing:.02em}
+      #mixer .strip .sgo,#mixer .strip .slk{width:1.85rem;height:1.85rem;min-height:0;aspect-ratio:1;padding:0;align-self:center;display:grid;place-items:center}
+      #mixer .strip .sgo{grid-column:2;grid-row:1;font-size:1rem}
+      #mixer .strip .slk{grid-column:3;grid-row:1;font-size:.8rem}
       #mixer .strip kbd{display:none}
       #mixer .strip input[type=range]{grid-column:1/-1;grid-row:2}
       #mixer .strip.master{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto}
@@ -3765,7 +3766,7 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '13.5';
+    const APP_VERSION = '13.6';
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
     function initCredits() { try { document.getElementById('plateVer').textContent = APP_VERSION; } catch (e) {}
       pintaCreditos(); if (window.AVCREDITO) window.AVCREDITO.alCambiar(pintaCreditos);
@@ -5157,7 +5158,7 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
       addEventListener('resize', soon); if (document.fonts && document.fonts.ready) document.fonts.ready.then(soon);
       // mezclador: cada capa con su botón ON y su fader de opacidad; master con blackout y freeze
       const STR = [['estilo', 'layer1'], ['fondos', 'layer2'], ['loops', 'layer5'], ['directo', 'layer6'], ['figuras', 'layer3'], ['objetos', 'layer4'], ['texto', 'layer7']], mx = $('mixer');
-      mx.innerHTML = STR.map(([id, a]) => `<div class="strip${id === 'directo' ? ' pro-only' : ''}" data-l="${id}"><div class="srow"><button class="sbtn tv-focusable" data-a="${a}"><i class="led"></i><span>${LAYERS[a][1]}</span></button><button class="sgo tv-focusable" data-go="${id}" title="${LAYERS[a][1]}: ajustes" aria-label="${LAYERS[a][1]}: ajustes">🎛️</button></div><div class="srow"><input type="range" min="0" max="100" value="100" class="tv-focusable" data-sop="${id}" aria-label="${LAYERS[a][1]}"><kbd data-noi18n>${(bindings[a] && bindings[a][0]) || ''}</kbd></div></div>`).join('')
+      mx.innerHTML = STR.map(([id, a]) => `<div class="strip${id === 'directo' ? ' pro-only' : ''}" data-l="${id}"><div class="srow"><button class="sbtn tv-focusable" data-a="${a}"><i class="led"></i><span>${LAYERS[a][1]}</span></button><button class="sgo tv-focusable" data-go="${id}" title="${LAYERS[a][1]}: ajustes" aria-label="${LAYERS[a][1]}: ajustes">⚙️</button></div><div class="srow"><input type="range" min="0" max="100" value="100" class="tv-focusable" data-sop="${id}" aria-label="${LAYERS[a][1]}"><kbd data-noi18n>${(bindings[a] && bindings[a][0]) || ''}</kbd></div></div>`).join('')
         + '<div class="strip master"><div class="mrow"><span class="sname" data-noi18n>MASTER</span><b id="mxV" data-noi18n>100 %</b><button id="mxReset" class="sgo tv-focusable" title="Restablecer" aria-label="Restablecer">↺</button></div><input type="range" id="mxMaster" min="0" max="100" value="100" class="tv-focusable" aria-label="Master"><div class="mrow"><button id="mxBlack" class="sbtn tv-focusable"><i class="led"></i><span>Blackout</span></button><button id="mxFreeze" class="sbtn tv-focusable"><i class="led"></i><span>Freeze</span></button></div></div>';
       const fill = r => r.style.setProperty('--v', ((r.value - r.min) / ((r.max - r.min) || 1)).toFixed(4));
       const GO = { estilo: 2, fondos: 3, loops: 6, directo: 11, figuras: 4, objetos: 5, texto: 12 };
@@ -8791,7 +8792,7 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
     /* ---------- MEZCLADOR: candado en cada tira, tira LOGO y tecla Deshacer junto a MASTER ---------- */
     { const mx = $('mixer');
       const ms = mx.querySelector('.strip.master'), lg = document.createElement('div'); lg.className = 'strip'; lg.dataset.l = 'logo';
-      lg.innerHTML = '<div class="srow"><button class="sbtn tv-focusable" data-a="layer8" data-mtg="tog:logo"><i class="led"></i><span>Logo</span></button><button class="sgo tv-focusable" data-go8="16" title="Logo: ajustes" aria-label="Logo: ajustes">🎛️</button></div><div class="srow"><input type="range" min="0" max="100" value="100" class="tv-focusable" data-lop="logo" aria-label="Logo" data-mtg="lay:logo"><kbd data-noi18n>F8</kbd></div>';
+      lg.innerHTML = '<div class="srow"><button class="sbtn tv-focusable" data-a="layer8" data-mtg="tog:logo"><i class="led"></i><span>Logo</span></button><button class="sgo tv-focusable" data-go8="16" title="Logo: ajustes" aria-label="Logo: ajustes">⚙️</button></div><div class="srow"><input type="range" min="0" max="100" value="100" class="tv-focusable" data-lop="logo" aria-label="Logo" data-mtg="lay:logo"><kbd data-noi18n>F8</kbd></div>';
       mx.insertBefore(lg, ms);
       mx.querySelectorAll('.strip[data-l]').forEach(s => { const r = s.querySelectorAll('.srow')[1]; if (!r) return; const b = document.createElement('button'); b.className = 'slk tv-focusable'; b.dataset.lk = s.dataset.l; b.title = T8('Candado: fija la capa (no la cambian el AUTO ni las escenas)'); b.setAttribute('aria-label', 'Candado: ' + ({ estilo: 'Estilo', fondos: 'Fondos', loops: 'Media', directo: 'Directo', figuras: 'Figuras', objetos: 'Objetos', texto: 'Texto', logo: 'Logo' }[s.dataset.l] || s.dataset.l)); b.textContent = '🔓'; r.insertBefore(b, r.querySelector('kbd'));
         const sb = s.querySelector('.sbtn'), rg = s.querySelector('input[type=range]'); if (sb && !sb.dataset.mtg) sb.dataset.mtg = 'tog:' + s.dataset.l; if (rg && !rg.dataset.mtg) rg.dataset.mtg = 'lay:' + s.dataset.l; });
