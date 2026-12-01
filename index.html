@@ -3833,6 +3833,24 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
     $('chkVignette').addEventListener('change', e => { $('vignette').style.display = e.target.checked ? '' : 'none'; });
 
     const outWrap = document.getElementById('canvasWrapper'), pipBox = document.getElementById('pipCanvasBox'); let previewMode = false, liveBars = null;
+    /* v16.4 · DIRECTO sin cámara (Josep, 02-12-2026): al encender la capa salen webcams del mundo de la lista del repo, en orden aleatorio sin repetir.
+       La cámara, la pantalla o el móvil solo se abren al pedirlos en la pestaña Directo */
+    const LIVEYT = window.LIVEYT = (() => { let p = null, box = null, bag = [], t0 = 0, lastP = null;
+      const items = () => WEBCAM_LIST.items.filter(i => i.k === 'v');
+      const pick = () => { const L = items(); if (!bag.length) bag = [...L.keys()].sort(() => Math.random() - .5); return L[bag.pop()]; };
+      function place() { if (!box) return; const cw = parseFloat(canvas.style.width) || innerWidth, ch = parseFloat(canvas.style.height) || innerHeight; box.style.left = canvas.style.left; box.style.top = canvas.style.top; box.style.width = cw + 'px'; box.style.height = ch + 'px';
+        const f = box.querySelector('iframe'); if (f) { const k = Math.max(cw / 1920, ch / 1080); f.style.position = 'absolute'; f.style.width = '1920px'; f.style.height = '1080px'; f.style.left = '50%'; f.style.top = '50%'; f.style.transform = `translate(-50%,-50%) scale(${k.toFixed(4)})`; }
+        let o = 1; try { o = LAY.op.directo === undefined ? 1 : LAY.op.directo; } catch (e) {} box.style.opacity = String(o); }
+      function say(it) { try { showToast('Directo: ' + it.name); } catch (e) {} }
+      function next() { if (!p) return; const it = pick(); try { p.loadVideoById(it.id); say(it); } catch (e) {} t0 = Date.now(); }
+      async function start() { if (location.protocol === 'file:' || !items().length) return; await loadYT(); if (!(window.YT && YT.Player)) return;
+        if (!box) { box = document.createElement('div'); box.id = 'liveYT'; box.setAttribute('inert', ''); box.style.cssText = 'position:absolute;overflow:hidden;pointer-events:none;z-index:2;mix-blend-mode:screen'; loopLayer.after(box); }
+        box.style.display = 'block'; if (p) { next(); return; } const h = document.createElement('div'); box.appendChild(h); const it = pick(); t0 = Date.now();
+        const pv = { controls: 0, disablekb: 1, fs: 0, modestbranding: 1, rel: 0, iv_load_policy: 3, playsinline: 1, autoplay: 1, mute: 1 }; if (/^https?:$/.test(location.protocol)) pv.origin = location.origin;
+        p = new YT.Player(h, { host: 'https://www.youtube-nocookie.com', width: '100%', height: '100%', videoId: it.id, playerVars: pv, events: { onReady: e => { e.target.mute(); e.target.playVideo(); place(); say(it); }, onError: () => setTimeout(next, 400), onStateChange: e => { if (e.data === 0) next(); } } }); }
+      function stop() { try { p && p.destroy(); } catch (e) {} p = null; if (box) { box.innerHTML = ''; box.style.display = 'none'; } }
+      setInterval(() => { if (!p) return; place(); if (params.shaderPreset !== lastP) { const f = lastP === null; lastP = params.shaderPreset; if (!f) { next(); return; } } if (Date.now() - t0 > 90000) next(); }, 1000);
+      return { start, stop, next, get on() { return !!p; } }; })();
     function placeOutput() {
       if (pipOn && isHUDVisible && !isPipMinimized && pipBox.offsetParent !== null) {
         const r = pipBox.getBoundingClientRect(), cw = parseFloat(canvas.style.width) || innerWidth, l = parseFloat(canvas.style.left) || 0, t = parseFloat(canvas.style.top) || 0;
@@ -3856,7 +3874,7 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '16.3';
+    const APP_VERSION = '16.4';
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
     /* v15.4 · AUTO va junto a LIVE, a su izquierda: las teclas cuadradas quedan agrupadas (Josep, 01-12-2026) */
     (() => { const a = document.getElementById('btnAuto'), l = document.getElementById('btnHideHUD'); if (a && l && l.parentElement) l.before(a); })();
@@ -4282,6 +4300,7 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
       function stopStream(keepPc) { if (liveCur) liveCur.getTracks().forEach(t => t.stop()); liveCur = null; window.__liveCur = null; if (whep && !keepPc) { try { whep.close(); } catch (e) {} whep = null; } }
       function fxReset() { parts = []; tips = {}; lastNose = null; bx.clearRect(0, 0, brush.width, brush.height); }
       function useStream(s, label, keepPc) {
+        try { LIVEYT.stop(); } catch (e) {}
         stopStream(keepPc); liveV = liveV || document.createElement('video'); liveV.style.display = 'none'; liveV.muted = liveV.playsInline = true; liveV.srcObject = s; liveV.play().catch(() => {}); liveCur = s; window.__liveCur = s; setVal('chkLive', true); fxReset();
         const t = s.getVideoTracks()[0], q = t ? t.getSettings() : {}; g('camInfo').textContent = (label || '') + ' · ' + (q.width || '?') + '×' + (q.height || '?') + ' @' + Math.round(q.frameRate || 0) + ' fps';
       }
@@ -4360,7 +4379,8 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
         ox.globalCompositeOperation = 'destination-out'; ox.drawImage(dmask, 0, 0, w, h); ox.globalCompositeOperation = 'source-over'; c.drawImage(oc, 0, 0);
       }
 
-      g('chkLive').addEventListener('change', () => { if (g('chkLive').checked && !liveV) cam(); });
+      g('chkLive').addEventListener('change', () => { if (g('chkLive').checked) { if (!(liveV && liveV.srcObject)) LIVEYT.start(); } else LIVEYT.stop(); });   // v16.4 · ya no abre la cámara: webcams del mundo al azar
+      setTimeout(() => { if (g('chkLive').checked && !(liveV && liveV.srcObject)) LIVEYT.start(); }, 3000);
       const TG = [["", "—"], ["master", "Master"], ["speed", "Velocidad"], ["warp", "Warping"], ["lop:estilo", "Opacidad Estilo"], ["lop:fondos", "Opacidad Fondos"], ["lop:figuras", "Opacidad Figuras"], ["lop:objetos", "Opacidad Objetos"], ["lop:loops", "Opacidad Media"], ["lop:directo", "Opacidad Directo"], ["lop:texto", "Opacidad Texto"]];
       g('imRules').innerHTML = [0, 1, 2].map(i => `<div class="row"><input class="inp" id="imRS${i}" value="" placeholder="cc${i + 1} · graves" aria-label="Origen ${i + 1}" style="flex:1 1 4rem"><button class="btn tv-focusable" data-learn="${i}"><span>Aprender</span></button><select class="inp" id="imRT${i}" style="flex:2 1 8rem" aria-label="Destino ${i + 1}">${TG.map(t => `<option value="${t[0]}">${t[1]}</option>`).join('')}</select><input class="inp" type="number" id="imRA${i}" value="0" min="0" max="100" style="flex:0 0 4.2rem" aria-label="Mínimo ${i + 1}"><input class="inp" type="number" id="imRB${i}" value="100" min="0" max="100" style="flex:0 0 4.2rem" aria-label="Máximo ${i + 1}"></div>`).join('');
       g('imRules').addEventListener('click', e => { const b = e.target.closest('[data-learn]'); if (b) { learn = +b.dataset.learn; showToast('Aprender: mueve un control MIDI o envía un mensaje OSC'); } });

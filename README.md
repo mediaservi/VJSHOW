@@ -7,7 +7,7 @@ Visualiza la música y déjate envolver por un espectáculo de capas reactivas e
 🔗 **Pruébala en vivo ahora mismo:**
 - **[vjshow.mediaservi.com](https://vjshow.mediaservi.com)**
 
-**Versión actual: v16.3**
+**Versión actual: v16.4**
 
 🎮 **¿Buscas los juegos?** Ahora tienen su propia web: **[MSGAME · msgame.mediaservi.com](https://msgame.mediaservi.com)**.
 
@@ -44,6 +44,10 @@ VJSHOW utiliza la Web Audio API y renderizado Canvas/WebGL para procesar las fre
 - **Requisitos mínimos** en la ayuda de la app (es/en/ca) y en este README.
 - **Fuera las referencias a Smart TV, Google TV y webOS:** VJSHOW se usa desde un ordenador y la tele, el proyector o la pantalla LED van por HDMI. Las teclas del mando se explican sin atarlas a un sistema de tele.
 - Caché nueva del modo feria (`vjshow-feria-v13.0`).
+
+## Cambios de la v16.4
+
+- **DIRECTO ya no abre la cámara al encenderlo:** salen las «Webcams del mundo» de la lista del repo, en orden aleatorio y sin repetir. Cambian cada 90 s, con cada cambio de estilo del AUTO, al acabar una emisión o si una no se puede ver. Se mezclan en modo pantalla con el fader de DIRECTO. La cámara, la pantalla y el móvil solo se abren al pedirlos en la pestaña Directo, y entonces sustituyen a las webcams.
 
 ## Cambios de la v16.3
 
