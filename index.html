@@ -1306,6 +1306,7 @@ html:not([data-app=msgame]) #dashTab5{display:none!important}
     .tmidi{display:none;align-self:center;font:800 .5rem/1 var(--f);letter-spacing:.12em;color:#7c858c;padding:.2rem .25rem;border:1px solid #2a2f33;border-radius:.2rem}
     .tmidi.on{display:inline-block;color:var(--g);border-color:#1f5a00;box-shadow:0 0 6px rgba(86,247,0,.35)}
     .vubox .ttl .stbpm{margin-left:0}
+    .showbox>.lcd{padding:.3rem .5rem;border-radius:.35rem;border:.14rem solid #17191b;box-shadow:0 0 0 1px #000,inset 0 0 10px rgba(0,0,0,.8);font-size:.7rem}
     /* v15.3 · teclas por familia: AUTO en ámbar, MODO DE SHOW en azul; sin el rótulo «AUTO» en la columna derecha */
     .autorow>span{display:none!important}.autorow,body.pro .autorow{grid-template-columns:repeat(4,minmax(0,1fr))!important}
     .autorow .btn,#btnAuto,#btnDropNow{background:linear-gradient(180deg,#6a4a12,#3e2a07)!important;border-color:#1c1203!important;color:#ffd28a!important;box-shadow:0 2px 0 #0d0f10,0 3px 6px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,215,140,.35)!important}
@@ -3834,10 +3835,12 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '15.4';
+    const APP_VERSION = '15.5';
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
     /* v15.4 · AUTO va junto a LIVE, a su izquierda: las teclas cuadradas quedan agrupadas (Josep, 01-12-2026) */
     (() => { const a = document.getElementById('btnAuto'), l = document.getElementById('btnHideHUD'); if (a && l && l.parentElement) l.before(a); })();
+    /* v15.5 · el rótulo del estilo en uso (MilkDrop…) pasa al bloque MODO DE SHOW, entre las teclas azules y las ámbar; el bloque de audio queda abajo */
+    setTimeout(() => { const l = document.querySelector('#pipAside>.lcd') || document.querySelector('.lcd'), sb = document.getElementById('showBox'), ar = sb && sb.querySelector('.autorow'); if (l && ar) ar.before(l); }, 0);
     function initCredits() { try { document.getElementById('plateVer').textContent = APP_VERSION; } catch (e) {} 
       pintaCreditos(); if (window.AVCREDITO) window.AVCREDITO.alCambiar(pintaCreditos);
     }
