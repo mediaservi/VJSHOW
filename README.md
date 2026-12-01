@@ -7,7 +7,7 @@ Visualiza la música y déjate envolver por un espectáculo de capas reactivas e
 🔗 **Pruébala en vivo ahora mismo:**
 - **[vjshow.mediaservi.com](https://vjshow.mediaservi.com)**
 
-**Versión actual: v15.0**
+**Versión actual: v15.1**
 
 🎮 **¿Buscas los juegos?** Ahora tienen su propia web: **[MSGAME · msgame.mediaservi.com](https://msgame.mediaservi.com)**.
 
@@ -44,6 +44,18 @@ VJSHOW utiliza la Web Audio API y renderizado Canvas/WebGL para procesar las fre
 - **Requisitos mínimos** en la ayuda de la app (es/en/ca) y en este README.
 - **Fuera las referencias a Smart TV, Google TV y webOS:** VJSHOW se usa desde un ordenador y la tele, el proyector o la pantalla LED van por HDMI. Las teclas del mando se explican sin atarlas a un sistema de tele.
 - Caché nueva del modo feria (`vjshow-feria-v13.0`).
+
+## Cambios de la v15.1
+
+- **Capas al arrancar:**
+  - ESTILO con MilkDrop en aleatorio;
+  - FONDOS en aleatorio;
+  - MEDIA con la lista VJ LOOPS al 40 %;
+  - TEXTO con las frases base y efectos aleatorios (tipo, movimiento y posición).
+  
+  Todo lo demás arranca apagado. Se aplica una vez en cada navegador; después se respeta lo que cambies.
+- **AUTO ya no enciende ni apaga capas:** solo cambia estilos, presets y ajustes. Las capas se activan a mano.
+- **MilkDrop cambia solo cada 30 s** si nada más cambia el estilo.
 
 ## Cambios de la v15.0
 

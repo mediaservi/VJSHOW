@@ -3817,7 +3817,7 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '15.0';
+    const APP_VERSION = '15.1';
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
     function initCredits() { try { document.getElementById('plateVer').textContent = APP_VERSION; } catch (e) {} 
       pintaCreditos(); if (window.AVCREDITO) window.AVCREDITO.alCambiar(pintaCreditos);
@@ -4799,10 +4799,11 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
         on = !!v; ui(); save();
         if (on) { try { await boot(); link(); if (!cur || idx < 0) { const k = list.findIndex(x => x[0] === st.cur); k >= 0 ? pick(k, 0) : next(); } if (!params.shaderEnabled) { const t = document.getElementById('shaderEnabled'); if (t && !t.checked) t.click(); } } catch (e) { on = false; ui(); save(); try { showToast('MilkDrop necesita WebGL 2 (Chrome o Edge al día)'); } catch (_) {} } }
         ui(); }
-      let lastP = null;
+      let lastP = null, lastN = '', tN = 0;
       function draw(c, w, h) {
         if (!vis) return false; link();
-        if (params.shaderPreset !== lastP) { const first = lastP === null; lastP = params.shaderPreset; if (!first) next(); }   // v14.9 · cualquier cambio de estilo (AUTO, DROP, pulsos, secuencia) salta al preset MilkDrop siguiente
+        if (params.shaderPreset !== lastP) { const first = lastP === null; lastP = params.shaderPreset; if (!first) next(); }
+        { const nw = performance.now(); if (cur !== lastN) { lastN = cur; tN = nw; } else if (nw - tN > 30000) { tN = nw; next(); } }   // v15.1 · aleatorio propio: sin otros cambios, otro preset cada 30 s   // v14.9 · cualquier cambio de estilo (AUTO, DROP, pulsos, secuencia) salta al preset MilkDrop siguiente
         const tw = Math.min(1280, w), th = Math.round(tw * h / Math.max(1, w)); if (cv.width !== tw || cv.height !== th) { cv.width = tw; cv.height = th; try { vis.setRendererSize(tw, th); } catch (e) {} }
         try { vis.render(); } catch (e) { return false; }
         c.drawImage(cv, 0, 0, w, h); return true; }
@@ -5100,7 +5101,7 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
     /* --- Modos de SHOW: actúan sobre todas las capas (activas y ánimo) --- */
     const MOODS = (() => {
       const LK = { estilo: 'layer1', fondos: 'layer2', figuras: 'layer3', objetos: 'layer4', loops: 'layer5', texto: 'layer7' };
-      const lay = (id, on) => { if (window.LOCKS && LOCKS.has(id)) return; if (id === 'texto' && !on && own()) return; if (id === 'loops' && on && window.NOWEB && NOWEB()) return; try { setVal(LAYERS[LK[id]][0], !!on); } catch (e) {} };   // v12.8 · las capas con candado no las toca nadie
+      const lay = (id, on) => { if (auto) return;   /* v15.1 · el AUTO no enciende ni apaga capas: solo cambia estilos y ajustes; las capas las decide quien maneja (Josep, 01-12-2026) */ if (window.LOCKS && LOCKS.has(id)) return; if (id === 'texto' && !on && own()) return; if (id === 'loops' && on && window.NOWEB && NOWEB()) return; try { setVal(LAYERS[LK[id]][0], !!on); } catch (e) {} };   // v12.8 · las capas con candado no las toca nadie
       const frac = (id, f) => { const el = $(id); if (!el || (window.LOCKS && LOCKS.ctl(id))) return; const a = +el.min || 0, b = +el.max || 100; setVal(id, +(a + (b - a) * f).toFixed(3)); };
       const F = (sp, gl, gh, so, kb, mp, ps, sr, bo, bi, lr, bs) => ({ sliderMasterSpeed: sp, sliderGlitch: gl, sliderGhosting: gh, sliderShaderOpacity: so, sliderKenBurns: kb, sliderMaxPeople: mp, sliderPeopleSpeed: ps, sliderSpawnRate: sr, sliderBounce: bo, sliderBgInterval: bi, loopReact: lr, sliderBeatSens: bs });
       const DEFS = {
@@ -5348,12 +5349,16 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
     const TXT_JOSEP = "Let's get this party started!\nWho's ready to jam?\nLet's turn it up!\nKeep the vibe alive!\nWelcome to the Klub", TXT_DEF = new Set([TXT_JOSEP, 'WELCOME TO VJSHOW & GET FUN IN THE KLUB', '¡BIENVENIDOS A LA FIESTA!', 'WELCOME TO THE PARTY!', 'BENVINGUTS A LA FESTA!']);
     /* v13.5 · capas con las que arranca VJSHOW (Josep, 01-12-2026): ESTILO y FONDOS aleatorios, MEDIA con la lista VJ LOOPS en orden aleatorio sin repetir
        y TEXTO con frases de bienvenida al azar; FIGURAS y OBJETOS apagadas. Se aplica una vez en cada navegador: después manda lo que cada uno guarde */
-    function startDefaults() { let v = null; try { v = localStorage.getItem('VJSHOW_DEF_V'); } catch (e) {} if (v === '1' || ES_MSG) return;
+    /* v15.1 · capas al arrancar (Josep, 01-12-2026, 23:27): ESTILO (MilkDrop en aleatorio) + FONDOS (aleatorio) + MEDIA (VJ LOOPS al 40 %) + TEXTO (frases base con efectos aleatorios).
+       El resto, apagado. Se aplica una vez por navegador (marca 3); después manda lo que cada uno guarde */
+    function startDefaults() { let v = null; try { v = localStorage.getItem('VJSHOW_DEF_V'); } catch (e) {} if (v === '3' || ES_MSG) return;
       setVal('shaderEnabled', true); setVal('randomShader', true); setVal('layerFondos', true); setVal('randomBackgrounds', true); setVal('layerGente', false); setVal('layerObjetos', false);
+      try { if ($('chkLive').checked) setVal('chkLive', false); } catch (e) {}
       try { setVal('loopSource', 'yt'); const ls = $('loopList'); const o = ls && [...ls.options].find(x => /VJ LOOPS/i.test(x.textContent)); if (o) setVal('loopList', o.value); } catch (e) {}
-      setVal('loopShuffle', true); setVal('chkLoops', true);
-      setVal('txtInput', TXT_JOSEP); setVal('txtRand', true); setVal('txtShuf', true); setVal('chkTexto', true);
-      try { localStorage.setItem('VJSHOW_DEF_V', '1'); } catch (e) {} try { saveSettings(); } catch (e) {} }
+      setVal('loopShuffle', true); setVal('chkLoops', true); try { LAY.setOp('loops', .4); LAY.save(); } catch (e) {}
+      setVal('txtInput', TXT_JOSEP); setVal('txtShuf', true); setVal('txtRand', true); setVal('txtRandMove', true); setVal('chkTexto', true);
+      try { MILK.set(true); } catch (e) {}
+      try { localStorage.setItem('VJSHOW_DEF_V', '3'); } catch (e) {} try { saveSettings(); } catch (e) {} }
     function resetTextDefaults() { let v = null; try { v = localStorage.getItem('VJSHOW_TXT_V'); } catch (e) {} if (v === '2') return;
       let lg = 'es'; try { lg = (localStorage.getItem('VJSHOW_LANG') || navigator.language || 'es').slice(0, 2).toLowerCase(); } catch (e) {}
       const D = { txtInput: TXT_JOSEP, txtStyle: 'subtitle', txtColor: 'blanco', txtSize: 7, txtSpeed: 40, txtY: 88, txtX: 50, txtDir: 'rtl', txtMove: 'auto', txtCycle: 8, txtGlow: false, txtBeat: false, txtRand: false, txtRandMove: false };
