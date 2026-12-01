@@ -7,7 +7,7 @@ Visualiza la música y déjate envolver por un espectáculo de capas reactivas e
 🔗 **Pruébala en vivo ahora mismo:**
 - **[vjshow.mediaservi.com](https://vjshow.mediaservi.com)**
 
-**Versión actual: v13.7**
+**Versión actual: v13.8**
 
 🎮 **¿Buscas los juegos?** Ahora tienen su propia web: **[MSGAME · msgame.mediaservi.com](https://msgame.mediaservi.com)**.
 
@@ -44,6 +44,10 @@ VJSHOW utiliza la Web Audio API y renderizado Canvas/WebGL para procesar las fre
 - **Requisitos mínimos** en la ayuda de la app (es/en/ca) y en este README.
 - **Fuera las referencias a Smart TV, Google TV y webOS:** VJSHOW se usa desde un ordenador y la tele, el proyector o la pantalla LED van por HDMI. Las teclas del mando se explican sin atarlas a un sistema de tele.
 - Caché nueva del modo feria (`vjshow-feria-v13.0`).
+
+## Cambios de la v13.8
+
+- **MilkDrop en la capa ESTILO:** 100 presets clásicos de MilkDrop (Butterchurn, licencia MIT) que reaccionan a la música. Se encienden en Estilo › MilkDrop, con ◀ ▶ para cambiar de preset. Con AUTO o los cambios por pulsos saltan solos, sin repetir. Se cargan solo al encenderlos y funcionan sin internet.
 
 ## Cambios de la v13.7
 
@@ -334,7 +338,7 @@ Repaso completo en el móvil en vertical (360, 390 y 412 px de ancho; español, 
 
 ### Sigue de la v9.9
 
-- **Librerías y tipos de letra en casa.** three.js, PeerJS y QRCode.js se sirven desde `lib/`, y los tipos de letra fijos de la interfaz y de los juegos desde `fuentes/` (todos con licencia libre: ver `lib/LICENCIAS.md` y `fuentes/LICENCIAS.md`). Al abrir la app ya no se pide nada a Google Fonts, unpkg ni cdnjs.
+- **Librerías y tipos de letra en casa.** three.js, PeerJS, QRCode.js y Butterchurn se sirven desde `lib/`, y los tipos de letra fijos de la interfaz y de los juegos desde `fuentes/` (todos con licencia libre: ver `lib/LICENCIAS.md` y `fuentes/LICENCIAS.md`). Al abrir la app ya no se pide nada a Google Fonts, unpkg ni cdnjs.
 - No cambia nada del aspecto ni del funcionamiento.
 
 ### Sigue de la v9.8
