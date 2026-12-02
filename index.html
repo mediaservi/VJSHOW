@@ -101,6 +101,7 @@
     input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:1.1rem;height:1.5rem;margin-top:-.54rem;border-radius:.22rem;border:1px solid #16181a;background:linear-gradient(90deg,#8a9198,#f2f4f6 45%,#9aa1a7);box-shadow:0 2px 4px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.25)}
     input[type=range]::-moz-range-thumb{width:1rem;height:1.4rem;border-radius:.22rem;border:1px solid #16181a;background:linear-gradient(90deg,#8a9198,#f2f4f6 45%,#9aa1a7)}
     input[type=range]:focus{outline:none!important;box-shadow:none!important}
+    #hudOverlay summary.ttl{flex-wrap:wrap!important;row-gap:.35rem}#hudOverlay summary.ttl>.btn.rst{margin-left:auto}   /* v18.6 · FULLTEST 4K: título + RESTABLECER no se cortan */
     .ico8{display:block;width:1.25em;height:1.25em;flex:none;pointer-events:none}.slk,.sgo,#rackPhone .rp-ic{color:#c9d0d6}.slk.on,#rackPhone .rp-lk{color:#ffd36b!important}.slk .ico8,.sgo .ico8{margin:auto}#rackPhone .rp-ic .ico8{width:1.45em;height:1.45em}
     /* v18.2 · MASTER con pista y tirador el triple de gruesos, en el ordenador y en el rack del móvil (Josep) */
     #mxMaster,#rackPhone .rp-m input[type=range]{height:2.6rem!important}
@@ -3922,7 +3923,7 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '18.5';
+    const APP_VERSION = '18.6';
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
     /* v15.4 · AUTO va junto a LIVE, a su izquierda: las teclas cuadradas quedan agrupadas (Josep, 01-12-2026) */
     (() => { const a = document.getElementById('btnAuto'), l = document.getElementById('btnHideHUD'); if (a && l && l.parentElement) l.before(a); })();
