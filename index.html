@@ -3899,7 +3899,7 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '17.5';
+    const APP_VERSION = '17.6';
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
     /* v15.4 · AUTO va junto a LIVE, a su izquierda: las teclas cuadradas quedan agrupadas (Josep, 01-12-2026) */
     (() => { const a = document.getElementById('btnAuto'), l = document.getElementById('btnHideHUD'); if (a && l && l.parentElement) l.before(a); })();
@@ -5153,7 +5153,7 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
                 const pct = total ? Math.floor(done / total * 100) : 100; if (total > 40 && pct !== lastPct && pct % 25 === 0 && pct < 100) { lastPct = pct; ledSay('Traduciendo la interfaz… · ' + pct + ' %'); }
                 await sleep(250); } }
           }
-          if (lang === L && total > 40 && !pend.size) { ledSay('Interfaz traducida'); total = done = 0; lastPct = -1; }
+          REV = null; if (lang === L && total > 40 && !pend.size) { ledSay('Interfaz traducida'); total = done = 0; lastPct = -1; }
         } finally { busy = false; }
         try { localStorage.setItem('VJSHOW_TR_' + L, JSON.stringify(C)); } catch (e) {} if (L === lang) sched();
       }
@@ -5196,14 +5196,18 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
         if (i >= 0) { if (!miss) return r; const c = cget(k); if (c) return c; need(k); return r; }
         if (/\d/.test(k)) { const nums = []; const tk = k.replace(/\d+(?:[.,]\d+)?/g, m => { nums.push(m); return String(7770 + nums.length); }); if (nums.length <= 9) { const c2 = cget(tk); if (c2) return c2.replace(/777([1-9])/g, (m, d) => nums[d - 1] !== undefined ? nums[d - 1] : m); need(tk); return r; } }
         const c = cget(k); if (c) return c; need(k); return r; }
-      function node(n, full) { const raw = n.nodeValue; let src = raw; if (n.__tr !== undefined && n.__tr === raw) { if (!full) return; src = n.__es; } const key = src.trim(); const p = n.parentElement;
+      /* v17.6 · textos que el código escribe ya traducidos (T8): si se cambia de idioma, se reconocen y vuelven a su original en español, sin mezclar idiomas (Josep) */
+      let REV = null; const rev = () => { if (REV) return REV; REV = new Map(); const put = (t, k) => { if (t && typeof t === 'string' && t !== k && !D.has(t) && !REV.has(t)) REV.set(t.trim(), k); };
+        D.forEach((v, k) => { put(v[0], k); put(v[1], k); }); try { for (let i = 0; i < localStorage.length; i++) { const lk = localStorage.key(i); if (!/^VJSHOW_TR_/.test(lk)) continue; const C = cache[lk.slice(10)] || loadC(lk.slice(10)); for (const k in C) if (!/777\d/.test(k)) put(C[k], k); } } catch (e) {} for (const L in cache) { const C = cache[L]; for (const k in C) if (!/777\d/.test(k)) put(C[k], k); } return REV; };
+      function node(n, full) { const raw = n.nodeValue; let src = raw; if (n.__tr !== undefined && n.__tr === raw) { if (!full) return; src = n.__es; } let key = src.trim(); const p = n.parentElement;
         if (!key || !/[A-Za-zÀ-ÿ]/.test(key) || !p || p.closest(SKIP)) { n.__tr = undefined; return; }
+        if (!D.has(key)) { const o = rev().get(key); if (o) { src = src.replace(key, o); key = o; } }
         const out = T(key); n.__es = src; const v = src.replace(key, out); if (v !== raw) n.nodeValue = v; n.__tr = out !== key ? v : undefined; }
       function attrs(el) { for (const a of ['title', 'placeholder', 'aria-label']) { if (!el.hasAttribute(a)) continue; const cur = el.getAttribute(a), o = el.__oa || (el.__oa = {}); const src = (o[a] && o[a].t === cur) ? o[a].s : cur, out = T(src); if (out !== cur) el.setAttribute(a, out); o[a] = { s: src, t: out }; } }
       function walk(el) { const w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) node(n, false); if (el.querySelectorAll) { el.querySelectorAll('[title],[placeholder],[aria-label]').forEach(attrs); attrs(el); } }
       function refresh() { const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) node(n, true); document.querySelectorAll('[title],[placeholder],[aria-label]').forEach(attrs); ledRun(); }
       async function makeTr() { tr = null; if (lang === 'es' || !('Translator' in self)) return; try { const o = { sourceLanguage: 'es', targetLanguage: lang }; if ((await Translator.availability(o)) !== 'unavailable') tr = await Translator.create(o); } catch (e) { tr = null; } }
-      async function setLang(l) { lang = l; tr = null; pend.clear(); q.clear(); try { localStorage.setItem('VJSHOW_LANG', l); } catch (e) {} document.documentElement.lang = l;
+      async function setLang(l) { lang = l; tr = null; REV = null; pend.clear(); q.clear(); try { localStorage.setItem('VJSHOW_LANG', l); } catch (e) {} document.documentElement.lang = l;
         document.querySelectorAll('#langMenu [data-l]').forEach(b => b.classList.toggle('on', b.dataset.l === l)); total = done = 0; lastPct = -1; refresh();
         if (!NATIVE.includes(l)) { const C = cache[l] || (cache[l] = loadC(l)); D.forEach((v, k) => { if (!C[k]) need(k); }); }
         await makeTr(); if (lang !== l) return;
