@@ -7,7 +7,7 @@ Visualiza la música y déjate envolver por un espectáculo de capas reactivas e
 🔗 **Pruébala en vivo ahora mismo:**
 - **[vjshow.mediaservi.com](https://vjshow.mediaservi.com)**
 
-**Versión actual: v19.1**
+**Versión actual: v19.2**
 
 🎮 **¿Buscas los juegos?** Ahora tienen su propia web: **[MSGAME · msgame.mediaservi.com](https://msgame.mediaservi.com)**.
 
@@ -46,6 +46,13 @@ VJSHOW utiliza la Web Audio API y renderizado Canvas/WebGL para procesar las fre
 - **Requisitos mínimos** en la ayuda de la app (es/en/ca) y en este README.
 - **Fuera las referencias a Smart TV, Google TV y webOS:** VJSHOW se usa desde un ordenador y la tele, el proyector o la pantalla LED van por HDMI. Las teclas del mando se explican sin atarlas a un sistema de tele.
 - Caché nueva del modo feria (`vjshow-feria-v13.0`).
+
+## Cambios de la v19.2 · asistente FIESTA: «¿Dónde se va a ver?» (solo beta)
+
+- Si hay una tele o un proyector conectado como segunda pantalla (Chrome o Edge en ordenador), el asistente FIESTA añade un **paso 4 · Pantalla**: «📺 En la otra pantalla» (recomendado) o «💻 En esta pantalla».
+- «En la otra pantalla» pide permiso para ver los monitores al entrar en el paso y, con EMPEZAR SHOW, abre la imagen en la tele (la misma en cada pantalla extra). En el ordenador se quedan los controles, sin pantalla completa. Un clic en la tele la pone a pantalla completa.
+- Sin segunda pantalla, o en Safari y Firefox, el asistente sigue con sus 3 pasos de siempre. Si se niega el permiso, la imagen sale en esta pantalla.
+- Textos en es/en/ca. Caché nueva del modo feria (`vjshow-feria-v19.2`).
 
 ## Cambios de la v19.1 · fase 6: MSGAME como capa JUEGOS (solo beta)
 
