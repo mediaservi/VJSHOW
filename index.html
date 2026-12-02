@@ -3912,7 +3912,7 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '17.9';
+    const APP_VERSION = '18.0';
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
     /* v15.4 · AUTO va junto a LIVE, a su izquierda: las teclas cuadradas quedan agrupadas (Josep, 01-12-2026) */
     (() => { const a = document.getElementById('btnAuto'), l = document.getElementById('btnHideHUD'); if (a && l && l.parentElement) l.before(a); })();
@@ -9482,7 +9482,10 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
       setTimeout(() => { if (!ok) relay(); }, 9000);
       ov.innerHTML = '<div class="rp-top"><img class="rp-logo" src="logos/vjshow-logo.svg" alt="VJSHOW"><span class="rp-st" id="rpSt">Conectando…</span><b class="rp-bpm" id="rpBpm" data-noi18n>— BPM</b></div><div class="rp-sty" id="rpSty" data-noi18n>—</div><div id="rpBody"></div><p class="msfoot rp-foot" data-cred="VJSHOW"></p>'; try { pintaCreditos(); } catch (e) {}
       const L1 = (k, lab, on, cls) => `<button class="btn rp-k${on ? ' on' : ''}${cls ? ' ' + cls : ''}" data-a="${k}"><i class="led"></i><span>${esc(lab)}</span></button>`;
-      function paint() { if (!S || drag) return; const b = $('rpBody'); $('rpBpm').textContent = S.bpm + ' BPM'; $('rpSty').textContent = S.milk ? 'MilkDrop · ' + (S.mn || '').slice(0, 48) : (S.style || '—');
+      /* v17.9 · (Josep) sin repintar con el dedo encima ni cuando nada cambia: antes el estado llegaba cada medio segundo, rehacía los botones y se perdían toques (candado) */
+      let press = false, pend = false, lastK = '';
+      function paint(force) { if (!S || drag) return; $('rpBpm').textContent = S.bpm + ' BPM'; $('rpSty').textContent = S.milk ? 'MilkDrop · ' + (S.mn || '').slice(0, 48) : (S.style || '—');
+        if (press) { pend = true; return; } const k = JSON.stringify(Object.assign({}, S, { bpm: 0, style: S.milk ? '' : S.style, mn: '' })) + '|' + gearL; if (!force && k === lastK) return; lastK = k; const b = $('rpBody');
         b.innerHTML = '<div class="rp-col">'   /* v16.6 · todo el rack en una pantalla, sin desplazar */
           + '<div class="rp-g4">' + L1('auto', S.auto ? 'AUTO · ' + S.an : 'AUTO', S.auto, 'rp-amb') + L1('tap', 'TAP', false, 'rp-tap') + L1('next', T8('Estilo nuevo'), false) + L1('hud', T8('Panel'), S.hud) + '</div>'
           + '<div class="rp-g4">' + [['chill', 'CHILL'], ['normal', 'NORMAL'], ['hard', 'HARD'], ['surprise', T8('SORPRÉNDEME')]].map(([v, n]) => `<button class="btn rp-k rp-blu" data-a="mode" data-v="${v}"><span>${esc(n)}</span></button>`).join('') + '</div>'
@@ -9494,9 +9497,10 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
           + '<div class="rp-g2 rp-bf' + 'P">' + L1('black', 'BLACKOUT', S.bo, 'rp-red') + L1('freeze', 'FREEZE', S.fr) + '</div>' + '</div>'; }
       ov.addEventListener('pointerdown', e => { const b = e.target.closest('[data-a="tap"]'); if (b) { e.preventDefault(); tx({ a: 'tap' }); b.classList.add('on'); setTimeout(() => b.classList.remove('on'), 120); } });
       let gearL = '';
-      ov.addEventListener('click', e => { const b = e.target.closest('button[data-a]'); if (!b || b.dataset.a === 'tap') return; if (b.dataset.a === 'gear') { gearL = gearL === b.dataset.l ? '' : b.dataset.l; paint(); return; } if (b.dataset.a === 'gearx') { gearL = ''; paint(); return; } tx({ a: b.dataset.a, l: b.dataset.l, v: b.dataset.v }); });
+      ov.addEventListener('click', e => { const b = e.target.closest('button[data-a]'); if (!b || b.dataset.a === 'tap') return; if (b.dataset.a === 'gear') { gearL = gearL === b.dataset.l ? '' : b.dataset.l; paint(true); return; } if (b.dataset.a === 'gearx') { gearL = ''; paint(true); return; } tx({ a: b.dataset.a, l: b.dataset.l, v: b.dataset.v }); });
       ov.addEventListener('input', e => { const r = e.target.closest('input[data-op]'); if (!r) return; drag = true; r.style.setProperty('--v', (r.value / 100).toFixed(3)); const k = r.dataset.op; tx(k === 'master' ? { a: 'master', v: +r.value } : { a: 'op', l: k, v: +r.value }); });
       ov.addEventListener('change', () => { drag = false; }); ov.addEventListener('pointerup', () => setTimeout(() => { drag = false; }, 250));
+      ov.addEventListener('pointerdown', () => { press = true; }, true); const rel = () => setTimeout(() => { press = false; if (pend) { pend = false; paint(); } }, 350); ov.addEventListener('pointerup', rel, true); ov.addEventListener('pointercancel', rel, true);
       let tries = 0, tmo = 0; const fail = why => { if (ok || (mqp && why !== 'peerjs' && !/caducado|expired/.test(String(why)))) return; $('rpSt').textContent = T8('No se ha podido conectar con VJSHOW: vuelve a escanear el código') + (why ? ' (' + why + ')' : ''); };
       const retry = why => { if (ok) return; relay(); if (mqp) return; if (++tries <= 3) { $('rpSt').textContent = T8('Conectando…') + ' ' + tries + '/3'; setTimeout(link, 1500); } else fail(why); };
       function link() { if (ok || !pr || !pr.open) return; try { if (conn) conn.close(); } catch (e) {} clearTimeout(tmo); conn = pr.connect(RID, { reliable: true }); tmo = setTimeout(() => retry('ice'), 12000); conn.on('error', e => retry((e && e.type) || 'canal'));
