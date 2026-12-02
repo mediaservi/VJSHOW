@@ -42,10 +42,8 @@ VJSHOW utiliza la Web Audio API y renderizado Canvas/WebGL para procesar las fre
 - **Ordenador o portátil:** Windows 10/11, macOS o Linux con Chrome o Edge al día; 8 GB de RAM; gráfica con WebGL 2 (vale la integrada). Para salidas 4K o varias pantallas, procesador de 2019 o posterior (Intel Core i5 de 8.ª generación, AMD Ryzen 5 o Apple M1).
 - **En una tele, un proyector o una pantalla LED:** conecta el ordenador por HDMI y úsala solo como pantalla. El navegador propio de las teles y proyectores (Google TV, Android TV, webOS, Tizen…) no tiene potencia para VJSHOW.
 
-## Cambios de la versión actual (v19.7) · Escenas sin textos cortados
-
-- **SHOW › Control › Escenas:** los desplegables «Entrar en», «Transición» y «Duración» se cortaban en pantallas de 1366×768 («Compá…», «Fundid…»); ahora pasan a dos columnas cuando no caben y se leen enteros.
-- Caché nueva del modo feria (`vjshow-feria-v19.7`).
+## Cambios de la versión actual (v19.8)
+- **INFO › Acerca de** nombra también las librerías de los generadores ISF (interactive-shader-format-js y los generadores de Vidvox, MIT), en es/en/ca.
 
 ## Historial de cambios
 Las versiones anteriores, con todos sus cambios, están en [`CHANGELOG.md`](CHANGELOG.md).
@@ -63,7 +61,7 @@ Esto significa que eres libre de usar, modificar y distribuir VJSHOW (incluso en
 Las librerías y recursos de terceros (MilkDrop/Butterchurn, ISF, tipografías…) y sus licencias están en [`lib/LICENCIAS.md`](lib/LICENCIAS.md).
 
 ---
-*VJSHOW v19.7 2026 es un proyecto hecho con ⚙ by [mediaservi.com](https://mediaservi.com)*
+*VJSHOW v19.8 2026 es un proyecto hecho con ⚙ by [mediaservi.com](https://mediaservi.com)*
 
 ## Aviso
 

@@ -2,6 +2,11 @@
 
 Versiones anteriores a la actual (la actual está en el README).
 
+## Cambios de la v19.7 · Escenas sin textos cortados
+
+- **SHOW › Control › Escenas:** los desplegables «Entrar en», «Transición» y «Duración» se cortaban en pantallas de 1366×768 («Compá…», «Fundid…»); ahora pasan a dos columnas cuando no caben y se leen enteros.
+- Caché nueva del modo feria (`vjshow-feria-v19.7`).
+
 ## Cambios de la v13.0
 - **Requisitos mínimos** en la ayuda de la app (es/en/ca) y en este README.
 - **Fuera las referencias a Smart TV, Google TV y webOS:** VJSHOW se usa desde un ordenador y la tele, el proyector o la pantalla LED van por HDMI. Las teclas del mando se explican sin atarlas a un sistema de tele.
