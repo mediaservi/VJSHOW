@@ -7,7 +7,7 @@ Visualiza la música y déjate envolver por un espectáculo de capas reactivas e
 🔗 **Pruébala en vivo ahora mismo:**
 - **[vjshow.mediaservi.com](https://vjshow.mediaservi.com)**
 
-**Versión actual: v19.0**
+**Versión actual: v19.1**
 
 🎮 **¿Buscas los juegos?** Ahora tienen su propia web: **[MSGAME · msgame.mediaservi.com](https://msgame.mediaservi.com)**.
 
@@ -46,6 +46,14 @@ VJSHOW utiliza la Web Audio API y renderizado Canvas/WebGL para procesar las fre
 - **Requisitos mínimos** en la ayuda de la app (es/en/ca) y en este README.
 - **Fuera las referencias a Smart TV, Google TV y webOS:** VJSHOW se usa desde un ordenador y la tele, el proyector o la pantalla LED van por HDMI. Las teclas del mando se explican sin atarlas a un sistema de tele.
 - Caché nueva del modo feria (`vjshow-feria-v13.0`).
+
+## Cambios de la v19.1 · fase 6: MSGAME como capa JUEGOS (solo beta)
+
+- **CAPAS·FX › Juegos:** «▶ Encender juegos» mete MSGAME dentro de VJSHOW, a pantalla completa encima de los visuales. Al encender se apagan las demás capas (las que llevan candado se quedan) y al apagar vuelven las que estaban; se pueden volver a encender a mano para mezclar.
+- **Opacidad del juego** y **mezcla con los visuales** (Normal o Pantalla: el negro del juego deja ver los visuales), con RESTABLECER.
+- **«◀ VJSHOW»** arriba a la izquierda para volver a los controles mientras se juega (las teclas van al juego).
+- El asistente **Fiesta con juegos** ya enciende la capa (solo el juego, o el juego con los visuales detrás) en lugar de abrir otra pestaña.
+- El juego se ve en esta pantalla y en el directo; las ventanas SCREEN y la grabación solo llevan los visuales.
 
 ## Cambios de la v19.0 · fase 4: asistentes
 
