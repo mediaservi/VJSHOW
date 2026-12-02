@@ -7,7 +7,7 @@ Visualiza la música y déjate envolver por un espectáculo de capas reactivas e
 🔗 **Pruébala en vivo ahora mismo:**
 - **[vjshow.mediaservi.com](https://vjshow.mediaservi.com)**
 
-**Versión actual: v17.6**
+**Versión actual: v17.7**
 
 🎮 **¿Buscas los juegos?** Ahora tienen su propia web: **[MSGAME · msgame.mediaservi.com](https://msgame.mediaservi.com)**.
 
@@ -46,6 +46,11 @@ VJSHOW utiliza la Web Audio API y renderizado Canvas/WebGL para procesar las fre
 - **Requisitos mínimos** en la ayuda de la app (es/en/ca) y en este README.
 - **Fuera las referencias a Smart TV, Google TV y webOS:** VJSHOW se usa desde un ordenador y la tele, el proyector o la pantalla LED van por HDMI. Las teclas del mando se explican sin atarlas a un sistema de tele.
 - Caché nueva del modo feria (`vjshow-feria-v13.0`).
+
+## Cambios de la v17.7
+
+- **Rack del móvil:** MASTER pasa a la rejilla de capas, bajo TEXTO, con el fader dorado como su rótulo. BLACKOUT y FREEZE tienen altura normal y, en horizontal, van en la columna izquierda: las capas ganan espacio para tocarlas con el dedo.
+- **Rack del ordenador:** el fader de MASTER y su porcentaje, en dorado como su rótulo.
 
 ## Cambios de la v17.6
 
