@@ -7,7 +7,7 @@ Visualiza la música y déjate envolver por un espectáculo de capas reactivas e
 🔗 **Pruébala en vivo ahora mismo:**
 - **[vjshow.mediaservi.com](https://vjshow.mediaservi.com)**
 
-**Versión actual: v19.5**
+**Versión actual: v19.6**
 
 🎮 **¿Buscas los juegos?** Ahora tienen su propia web: **[MSGAME · msgame.mediaservi.com](https://msgame.mediaservi.com)**.
 
@@ -23,7 +23,7 @@ Icono de pestaña y de app: el isotipo original de la app, con su color. El icon
 - **Juegos con el móvil como mando:** están en MSGAME, su propia web. El botón «mediaservi GAME SYSTEM» del rack la abre.
 - **Soporte Multipantalla y Edge Blending:** Herramientas avanzadas integradas para configurar setups de proyecciones complejas.
 - **Fácil y Ajustable:** Una interfaz limpia para arrancar en segundos, pero con parámetros de ajuste fino para los más exigentes.
-- **MilkDrop y Shaders ISF:** 100 presets clásicos de MilkDrop y 74 efectos ISF de licencia libre, reactivos a la música.
+- **MilkDrop y Shaders ISF:** 100 presets clásicos de MilkDrop, 25 generadores y 74 efectos ISF de licencia libre, reactivos a la música, y tus propios shaders `.fs`.
 - **El móvil como rack:** escaneas un QR y controlas el show desde el móvil, también en 4G.
 - **Multiplataforma:** Úsala en tu PC/Mac o instálala como PWA; la tele, el proyector o la pantalla LED, conectados por HDMI.
 
@@ -46,6 +46,16 @@ VJSHOW utiliza la Web Audio API y renderizado Canvas/WebGL para procesar las fre
 - **Requisitos mínimos** en la ayuda de la app (es/en/ca) y en este README.
 - **Fuera las referencias a Smart TV, Google TV y webOS:** VJSHOW se usa desde un ordenador y la tele, el proyector o la pantalla LED van por HDMI. Las teclas del mando se explican sin atarlas a un sistema de tele.
 - Caché nueva del modo feria (`vjshow-feria-v13.0`).
+
+## Cambios de la v19.6 · fase 3: capa SHADERS ISF (solo beta)
+
+- **CAPAS·FX › Shaders**, pestaña nueva con **25 generadores ISF** oficiales (Ridgelines, Simplex Noise, Worley Cells, Truchet Tile, Spiral, Poly Star…) que se dibujan en la capa Estilo, como MilkDrop (encender uno apaga el otro). ◀ ▶, lista, 🎲 al azar, velocidad y RESTABLECER.
+- **Al ritmo:** los graves, el pulso y el BPM mueven sus controles (tamaño, semilla, giro, posición, color) y su tiempo corre con el tempo. El tablero **«El ritmo en sus controles»** enseña en vivo qué mueve la música en cada control.
+- **Cambia con el AUTO** y con los cambios de estilo, si se quiere.
+- **📂 Cargar .fs:** cualquier shader ISF. Si es un generador entra en la lista (se guardan los 6 últimos en este navegador); si es un efecto se aplica a toda la imagen final, también con varias pasadas.
+- Todo va en el repositorio y funciona sin internet: generadores en `isf/gen/` y la librería `lib/isf.min.js`.
+- **Créditos y licencias:** generadores del repositorio oficial [Vidvox/ISF-Files](https://github.com/Vidvox/ISF-Files) (MIT) y librería [interactive-shader-format-js](https://github.com/msfeldstein/interactive-shader-format-js) de Michael Feldstein (MIT). Detalle en `lib/LICENCIAS.md`.
+- Textos en es/en/ca. Caché nueva del modo feria (`vjshow-feria-v19.6`).
 
 ## Cambios de la v19.5 · fase 3: PREVIO y LIVE juntos, T-bar y audio de 4 bandas (solo beta)
 
