@@ -7,7 +7,7 @@ Visualiza la música y déjate envolver por un espectáculo de capas reactivas e
 🔗 **Pruébala en vivo ahora mismo:**
 - **[vjshow.mediaservi.com](https://vjshow.mediaservi.com)**
 
-**Versión actual: v19.4**
+**Versión actual: v19.5**
 
 🎮 **¿Buscas los juegos?** Ahora tienen su propia web: **[MSGAME · msgame.mediaservi.com](https://msgame.mediaservi.com)**.
 
@@ -46,6 +46,14 @@ VJSHOW utiliza la Web Audio API y renderizado Canvas/WebGL para procesar las fre
 - **Requisitos mínimos** en la ayuda de la app (es/en/ca) y en este README.
 - **Fuera las referencias a Smart TV, Google TV y webOS:** VJSHOW se usa desde un ordenador y la tele, el proyector o la pantalla LED van por HDMI. Las teclas del mando se explican sin atarlas a un sistema de tele.
 - Caché nueva del modo feria (`vjshow-feria-v13.0`).
+
+## Cambios de la v19.5 · fase 3: PREVIO y LIVE juntos, T-bar y audio de 4 bandas (solo beta)
+
+- **Monitores PREVIO y LIVE juntos** en la columna derecha (ordenador y tele): arriba el PREVIO, debajo «▶ AL LIVE» y debajo el LIVE. El PREVIO está siempre a la vista: en Fondos, Media, Objetos y Directo enseña lo que eliges o lo siguiente que saldrá; en el resto explica cómo usarlo. «▶ AL LIVE» se ve apagado cuando no hay nada que lanzar.
+- **MASTER con T-bar vertical**, como en una mesa de vídeo: tirador ancho, pista verde y marcas de escala. La banda del mezclador es algo más alta y el TAP no se corta.
+- **MODO DE SHOW** pasa al mezclador, entre las capas y el MASTER (NORMAL, CHILL, HARD, MINIMALISTA, SORPRÉNDEME y el AUTO). En el móvil sigue en SHOW › Control.
+- **Bloque de audio fijo** con LED grandes de **4 bandas** con su nombre (graves, medios-graves, medios y agudos) y picos; la aguja VU con el nivel general sigue en la columna izquierda.
+- Textos en es/en/ca. Caché nueva del modo feria (`vjshow-feria-v19.5`).
 
 ## Cambios de la v19.4 · contador de visitas anónimo (solo beta)
 
