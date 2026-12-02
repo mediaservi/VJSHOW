@@ -7,7 +7,7 @@ Visualiza la música y déjate envolver por un espectáculo de capas reactivas e
 🔗 **Pruébala en vivo ahora mismo:**
 - **[vjshow.mediaservi.com](https://vjshow.mediaservi.com)**
 
-**Versión actual: v18.6**
+**Versión actual: v19.0**
 
 🎮 **¿Buscas los juegos?** Ahora tienen su propia web: **[MSGAME · msgame.mediaservi.com](https://msgame.mediaservi.com)**.
 
@@ -46,6 +46,17 @@ VJSHOW utiliza la Web Audio API y renderizado Canvas/WebGL para procesar las fre
 - **Requisitos mínimos** en la ayuda de la app (es/en/ca) y en este README.
 - **Fuera las referencias a Smart TV, Google TV y webOS:** VJSHOW se usa desde un ordenador y la tele, el proyector o la pantalla LED van por HDMI. Las teclas del mando se explican sin atarlas a un sistema de tele.
 - Caché nueva del modo feria (`vjshow-feria-v13.0`).
+
+## Cambios de la v19.0 · fase 4: asistentes
+
+- **★ Más asistentes paso a paso** (INFO › Ayuda, y «Otros asistentes» en la tarjeta del asistente FIESTA): un lanzador con seis asistentes cortos, una pregunta por pantalla, la respuesta recomendada ya marcada (SIGUIENTE funciona sin tocar nada) y cada respuesta aplicada en el momento para verla en el monitor. Teclas 1–4 eligen respuesta; Esc cierra conservando lo hecho.
+  - **Fiesta en casa:** abre el asistente FIESTA de siempre.
+  - **DJ o evento:** cómo se reparten las pantallas (duplicar, lienzo único o solo esta), de dónde llega el audio (mesa, micro de sala, pestaña o sin audio, con el selector de entrada a mano) y quién lleva el show (a mano, AUTO ANIMADO o LOCO); termina yendo al directo.
+  - **Pantallas y proyección:** cómo se reparte la imagen y detectar las pantallas; termina en IN·OUT › Pantallas.
+  - **Mi texto y mi logo:** texto que sale ya en el monitor, subir logo o foto y su tamaño.
+  - **Dejarlo solo:** música (micro o sin música), cuánto movimiento y bloqueo (modo instalación, operador o sin bloquear, con PIN).
+  - **Fiesta con juegos:** explica cómo se juega y abre MSGAME (la capa JUEGOS llegará en la fase 6).
+- **TERMINAR FIESTA pide confirmación** (STOP y «■ Terminar fiesta»), con el foco en «Seguir con la fiesta», para que un toque sin querer no corte la fiesta.
 
 ## Cambios de la v18.6
 
