@@ -7,7 +7,7 @@ Visualiza la música y déjate envolver por un espectáculo de capas reactivas e
 🔗 **Pruébala en vivo ahora mismo:**
 - **[vjshow.mediaservi.com](https://vjshow.mediaservi.com)**
 
-**Versión actual: v19.6**
+**Versión actual: v19.7**
 
 🎮 **¿Buscas los juegos?** Ahora tienen su propia web: **[MSGAME · msgame.mediaservi.com](https://msgame.mediaservi.com)**.
 
@@ -46,6 +46,11 @@ VJSHOW utiliza la Web Audio API y renderizado Canvas/WebGL para procesar las fre
 - **Requisitos mínimos** en la ayuda de la app (es/en/ca) y en este README.
 - **Fuera las referencias a Smart TV, Google TV y webOS:** VJSHOW se usa desde un ordenador y la tele, el proyector o la pantalla LED van por HDMI. Las teclas del mando se explican sin atarlas a un sistema de tele.
 - Caché nueva del modo feria (`vjshow-feria-v13.0`).
+
+## Cambios de la v19.7 · Escenas sin textos cortados (solo beta)
+
+- **SHOW › Control › Escenas:** los desplegables «Entrar en», «Transición» y «Duración» se cortaban en pantallas de 1366×768 («Compá…», «Fundid…»); ahora pasan a dos columnas cuando no caben y se leen enteros.
+- Caché nueva del modo feria (`vjshow-feria-v19.7`).
 
 ## Cambios de la v19.6 · fase 3: capa SHADERS ISF (solo beta)
 
