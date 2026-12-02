@@ -1398,6 +1398,14 @@ html:not([data-app=msgame]) #dashTab5{display:none!important}
     #rackPhone .rp-ft{font-size:.6rem;text-align:center;opacity:.5;margin-top:.4rem}
     html.rackmode{font-size:16px!important}#rackPhone>*{flex:none}#rackPhone .rp-k::before,#rackPhone .rp-k::after{display:none!important}#rackPhone .rp-k span{overflow:visible;white-space:normal;line-height:1.15}
     @media (min-width:700px){#rackPhone{padding-left:max(1rem,calc(50vw - 21rem));padding-right:max(1rem,calc(50vw - 21rem))}}
+    /* v17.8 · el rack del móvil ocupa toda la altura y separa más los botones para no fallar el dedo (Josep) */
+    #rackPhone>#rpBody{flex:1 1 auto;min-height:0;gap:.6rem}#rackPhone #rpBody>.rp-col{gap:.55rem}#rackPhone #rpBody .rp-g2,#rackPhone #rpBody .rp-g3,#rackPhone #rpBody .rp-g4{gap:.55rem}
+    #rackPhone #rpBody .rp-lays{gap:.6rem}#rackPhone #rpBody .rp-lays .rp-lay{gap:.45rem!important;padding:.45rem .5rem!important}#rackPhone #rpBody .rp-lr{gap:.5rem}
+    #rackPhone #rpBody .rp-lays .rp-lay{grid-template-rows:1fr 1fr;align-content:stretch}#rackPhone #rpBody .rp-lr{align-items:center;min-height:0}
+    #rackPhone #rpBody .rp-lays .rp-lay .rp-k{min-height:clamp(1.6rem,4.7vh,2.9rem)}#rackPhone #rpBody .rp-lays .rp-lay .rp-ic{width:clamp(1.6rem,4.7vh,2.9rem)!important;height:clamp(1.6rem,4.7vh,2.9rem)!important;font-size:1.25rem}
+    #rackPhone #rpBody .rp-lay input{height:clamp(1.4rem,4.2vh,2.6rem)!important}#rackPhone #rpBody .rp-col .rp-k{min-height:clamp(2.2rem,5.6vh,3.4rem)}
+    @media (max-height:700px){#rackPhone>#rpBody,#rackPhone #rpBody>.rp-col,#rackPhone #rpBody .rp-lays{gap:.4rem}#rackPhone #rpBody .rp-lays .rp-lay{gap:.25rem!important;padding:.3rem .4rem!important}}
+    @media (orientation:landscape){#rackPhone>#rpBody{gap:.5rem}#rackPhone #rpBody .rp-lays{gap:.4rem}#rackPhone #rpBody .rp-lays .rp-lay{gap:.2rem!important;padding:.25rem .35rem!important}}
     .milkrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:.4rem;align-items:center;margin-top:.4rem}.milkname{font:700 .72rem/1.2 var(--f);color:var(--g);text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:.35rem .4rem;border-radius:.3rem;background:#070908;box-shadow:inset 0 0 6px #000}
     /* v13.7 · bloque de audio: una aguja VU (nivel general) + LED grandes de 16 bandas a su lado; sin barras de colores repetidas */
     .vuwrap{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) auto}
@@ -3904,7 +3912,7 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '17.8';
+    const APP_VERSION = '17.9';
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
     /* v15.4 · AUTO va junto a LIVE, a su izquierda: las teclas cuadradas quedan agrupadas (Josep, 01-12-2026) */
     (() => { const a = document.getElementById('btnAuto'), l = document.getElementById('btnHideHUD'); if (a && l && l.parentElement) l.before(a); })();
