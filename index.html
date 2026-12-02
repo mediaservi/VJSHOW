@@ -3427,6 +3427,7 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
     function tokenOf(e) { const k = e.key; if (!k || k === 'Unidentified') return 'kc' + e.keyCode; if (k.length === 1) return k.toLowerCase(); if (/^(Shift|Control|Alt|Meta|CapsLock|Tab|Dead|AltGraph)$/.test(k)) return ''; return k; }
     function actionOf(tok) { for (const id in bindings) if (bindings[id].includes(tok)) return id; return null; }
     function runAction(id) {
+      if (LAYERS[id] && window.LOCKS) { const sb = document.querySelector('#mixer .sbtn[data-a="' + id + '"]'), st = sb && sb.closest('.strip[data-l]'); if (st && LOCKS.has(st.dataset.l) && !runAction.free) { showToast('🔒 ' + T8('Capa con candado: quítalo para cambiarla')); return; } }   /* v18.1 · teclas y MIDI también respetan el candado */
       if (LAYERS[id]) { const [cid, name] = LAYERS[id], x = document.getElementById(cid); x.checked = !x.checked; x.dispatchEvent(new Event('change', { bubbles: true })); if (cid === 'shaderEnabled') syncFineTuneParams(); showToast('Capa ' + name + ': ' + (x.checked ? 'activada' : 'desactivada')); return; }
       switch (id) {
         case 'auto': document.getElementById('btnAuto').click(); break;
@@ -3912,7 +3913,7 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '18.0';
+    const APP_VERSION = '18.1';
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
     /* v15.4 · AUTO va junto a LIVE, a su izquierda: las teclas cuadradas quedan agrupadas (Josep, 01-12-2026) */
     (() => { const a = document.getElementById('btnAuto'), l = document.getElementById('btnHideHUD'); if (a && l && l.parentElement) l.before(a); })();
@@ -8940,6 +8941,15 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
       return { has: id => set.has(id), cyc: k => set.has(CYC[k]), ctl: id => !!CTL[id] && set.has(CTL[id]), scene: id => { const l = own()[id] || CTL[id]; return !!l && set.has(l); }, toggle, paint, list: () => [...set] };
     })();
 
+    /* v18.1 · (Josep) el candado también te bloquea a ti: con candado, la capa no se enciende, no se apaga y su fader no se mueve (ni a mano ni desde el móvil) */
+    (() => { const mx = $('mixer'); if (!mx) return; let tT = 0; const say = () => { const n = performance.now(); if (n - tT < 1200) return; tT = n; showToast('🔒 ' + T8('Capa con candado: quítalo para cambiarla')); };
+      const lk = el => { const st = el && el.closest && el.closest('#mixer .strip[data-l]'); return st && LOCKS.has(st.dataset.l) ? st : null; };
+      mx.addEventListener('click', e => { if (!e.isTrusted) return; const b = e.target.closest('.sbtn'); if (b && lk(b) && !b.classList.contains('slk')) { e.preventDefault(); e.stopImmediatePropagation(); say(); } }, true);
+      ['pointerdown', 'keydown', 'focusin'].forEach(t => mx.addEventListener(t, e => { const r = e.target.closest && e.target.closest('input[type=range]'); if (r) r.__lv = r.value; }, true));
+      const back = e => { const r = e.target; if (!e.isTrusted || !r.matches || !r.matches('input[type=range]') || !lk(r)) return; if (r.__lv !== undefined) r.value = r.__lv; e.stopImmediatePropagation(); say(); };
+      mx.addEventListener('input', back, true); mx.addEventListener('change', back, true); })();
+    I18N.add([['Capa con candado: quítalo para cambiarla', 'Layer locked: unlock it to change it', 'Capa amb cadenat: treu-lo per canviar-la']]);
+
     /* ---------- CAPA LOGO: PNG/SVG fijo encima de todo (posición en 9 puntos, tamaño, opacidad, latido) ---------- */
     const LOGO = (() => {
       const cv = document.createElement('canvas'); cv.id = 'vjLogo'; outWrap.appendChild(cv); const x = cv.getContext('2d'); const img = new Image(); let ok = false, key = '', posK = '';
@@ -9433,7 +9443,8 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
       const send = () => { const st = state(); conns = conns.filter(c => c.open); conns.forEach(c => { try { c.send(st); } catch (e) {} }); if (mqOn()) mq.pub('s', st); };
       const setR = (r, v) => { if (!r) return; r.value = v; r.dispatchEvent(new Event('input', { bubbles: true })); r.dispatchEvent(new Event('change', { bubbles: true })); };
       function act(m) { try {
-        const a = m.a; if (a === 'lay') { const b = strip(m.l) && strip(m.l).querySelector('.sbtn'); if (b) b.click(); }
+        const a = m.a; if ((a === 'lay' || a === 'op') && window.LOCKS && LOCKS.has(m.l)) { showToast('🔒 ' + T8('Capa con candado: quítalo para cambiarla')); setTimeout(send, 30); return; }   /* v18.1 · candado también desde el móvil */
+        if (a === 'lay') { const b = strip(m.l) && strip(m.l).querySelector('.sbtn'); if (b) b.click(); }
         else if (a === 'op') setR(strip(m.l) && strip(m.l).querySelector('input[type=range]'), Math.max(0, Math.min(100, +m.v)));
         else if (a === 'master') setR($('mxMaster'), Math.max(0, Math.min(100, +m.v)));
         else if (a === 'black') { const b = $('mxBlack'); if (b) b.click(); } else if (a === 'freeze') { const b = $('mxFreeze'); if (b) b.click(); }
