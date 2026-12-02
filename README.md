@@ -7,7 +7,7 @@ Visualiza la música y déjate envolver por un espectáculo de capas reactivas e
 🔗 **Pruébala en vivo ahora mismo:**
 - **[vjshow.mediaservi.com](https://vjshow.mediaservi.com)**
 
-**Versión actual: v18.2**
+**Versión actual: v18.3**
 
 🎮 **¿Buscas los juegos?** Ahora tienen su propia web: **[MSGAME · msgame.mediaservi.com](https://msgame.mediaservi.com)**.
 
@@ -46,6 +46,15 @@ VJSHOW utiliza la Web Audio API y renderizado Canvas/WebGL para procesar las fre
 - **Requisitos mínimos** en la ayuda de la app (es/en/ca) y en este README.
 - **Fuera las referencias a Smart TV, Google TV y webOS:** VJSHOW se usa desde un ordenador y la tele, el proyector o la pantalla LED van por HDMI. Las teclas del mando se explican sin atarlas a un sistema de tele.
 - Caché nueva del modo feria (`vjshow-feria-v13.0`).
+
+## Cambios de la v18.3
+
+- **Ajustes de MilkDrop** (CAPAS·FX › Estilo, debajo de MilkDrop), en cuatro tarjetas:
+  - **Ritmo:** cambiar de preset con el estilo y cada 30 s, cada 4/8/16/32 compases, en cada drop o solo a mano; transición en corte o con fundido de 1, 2, 4 u 8 pulsos (al BPM); sensibilidad al audio del 25 al 300 %.
+  - **Mezcla con las capas:** modo de mezcla de la capa ESTILO (normal, pantalla —el negro se vuelve transparente—, suma, superponer, multiplicar, diferencia) y su opacidad.
+  - **Bancos de presets:** todos, favoritos, Martin, Flexi, Geiss u otros autores; marcar favorito, vetar el que no guste y recuperar los vetados.
+  - **Velocidad e imagen:** velocidad 25–200 %, brillo 50–150 %, resolución interna (640 a 1920 px) y 30 o 60 FPS.
+  - Botón RESTABLECER (conserva favoritos y vetados).
 
 ## Cambios de la v18.2
 

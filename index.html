@@ -1384,7 +1384,7 @@ html:not([data-app=msgame]) #dashTab5{display:none!important}
     @media (min-width:821px){#pipAside .vuwrap{grid-template-columns:minmax(0,1fr)!important}#pipAside .vuwrap #rackVU{min-height:3.6rem}}
     @media (min-width:821px) and (max-height:820px){.sidevu{gap:.3rem;padding:.35rem}.svkeys .sndbtn,.svkeys .svkey{min-height:2.2rem}#pipAside .vuwrap #rackVU{min-height:2.8rem}}
     /* v14.2 · INFO */
-    #tabContent18 .fam{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin-top:.4rem}#tabContent18 .fam a{min-height:3rem;display:grid;place-items:center;padding:.5rem;border-radius:.4rem;background:linear-gradient(180deg,#2a2e32,#1f2326);border:1px solid #0e1011;box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}#tabContent18 .fam .fi{display:none!important}#tabContent18 .fam .fl{display:block!important;max-height:1.6rem;width:auto}#tabContent18 .infob{grid-template-columns:1fr}.helpbug{margin:.6rem 0 .2rem}#helpBug{gap:.6rem;min-height:3rem;padding:.35rem 1rem .35rem .45rem;font-weight:800;letter-spacing:.08em}#helpBug svg{width:2.4rem;height:2.4rem;flex:none}#tabContent18 .infotools{display:grid!important;grid-template-columns:1fr;gap:.5rem;margin-top:.5rem}#tabContent18 .infotool{display:flex;align-items:center;gap:.7rem;min-height:3.2rem;padding:.4rem .8rem .4rem .45rem;border-radius:.45rem;cursor:pointer;background:linear-gradient(180deg,#2a2e32,#1f2326);border:1px solid #0e1011;box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}#tabContent18 .infotool:hover{filter:brightness(1.15)}#tabContent18 .infotool>button{--avf:2.6rem!important;--avi:2.6rem!important;width:2.6rem!important;height:2.6rem!important;flex:none}#tabContent18 .itl{font-size:.72rem;font-weight:700;line-height:1.2;letter-spacing:.08em;text-transform:uppercase;color:#e9ecf1}
+    #tabContent18 .fam{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem;margin-top:.4rem}#tabContent18 .fam a{min-height:3rem;display:grid;place-items:center;padding:.5rem;border-radius:.4rem;background:linear-gradient(180deg,#2a2e32,#1f2326);border:1px solid #0e1011;box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}#tabContent18 .fam .fi{display:none!important}#tabContent18 .fam .fl{display:block!important;max-height:1.6rem;width:auto}#tabContent18 .infob{grid-template-columns:1fr}.milkcfg .mkgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.7rem}.milkcfg{break-inside:avoid}.milkcfg .mkg1{background:none;border:0;padding:0}.milkcfg .mkg{display:flex;flex-direction:column;gap:.45rem;padding:.55rem .6rem;border-radius:.45rem;background:rgba(0,0,0,.22);border:1px solid rgba(255,255,255,.06);min-width:0}.milkcfg .mkh{font-weight:800;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:#ffd36b}.milkcfg>.ttl{display:flex;align-items:center;justify-content:space-between;gap:.5rem}.milkcfg .mkrst{min-height:1.8rem;padding:.2rem .6rem;font-size:.66rem}.milkcfg .mkfb{display:flex;flex-wrap:wrap;gap:.4rem}.milkcfg .mkfb .btn{flex:1 1 6.5rem;min-width:0}#mkFav.on{color:#ffd36b;border-color:#ffd36b}.milkcfg select{width:100%;min-width:0}.milkcfg .fld{min-width:0}.helpbug{margin:.6rem 0 .2rem}#helpBug{gap:.6rem;min-height:3rem;padding:.35rem 1rem .35rem .45rem;font-weight:800;letter-spacing:.08em}#helpBug svg{width:2.4rem;height:2.4rem;flex:none}#tabContent18 .infotools{display:grid!important;grid-template-columns:1fr;gap:.5rem;margin-top:.5rem}#tabContent18 .infotool{display:flex;align-items:center;gap:.7rem;min-height:3.2rem;padding:.4rem .8rem .4rem .45rem;border-radius:.45rem;cursor:pointer;background:linear-gradient(180deg,#2a2e32,#1f2326);border:1px solid #0e1011;box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}#tabContent18 .infotool:hover{filter:brightness(1.15)}#tabContent18 .infotool>button{--avf:2.6rem!important;--avi:2.6rem!important;width:2.6rem!important;height:2.6rem!important;flex:none}#tabContent18 .itl{font-size:.72rem;font-weight:700;line-height:1.2;letter-spacing:.08em;text-transform:uppercase;color:#e9ecf1}
     /* v14.1 · una sola interfaz */
     .modesw{display:none!important}
     body.pro #tabScroll>[id^="tabContent"]:not(.adv) .card.pro-only{display:none!important}
@@ -3919,7 +3919,7 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '18.2';
+    const APP_VERSION = '18.3';
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
     /* v15.4 · AUTO va junto a LIVE, a su izquierda: las teclas cuadradas quedan agrupadas (Josep, 01-12-2026) */
     (() => { const a = document.getElementById('btnAuto'), l = document.getElementById('btnHideHUD'); if (a && l && l.parentElement) l.before(a); })();
@@ -4871,7 +4871,8 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
       $('tabContent13').addEventListener('input', e => { const id = e.target.dataset.op; if (id) { setOp(id, e.target.value / 100); save(); } });
       $('tabContent13').addEventListener('change', e => { const id = e.target.dataset.bm; if (id) { bm[id] = e.target.value; save(); } });
       document.addEventListener('change', e => { if (!e.target.closest('#tabContent13') && !$('tabContent13').classList.contains('hidden')) ui(); });
-      return { get order() { return order; }, get op() { return op; }, isFront, z, ui, draw, setOp, save, reset };
+      const setBm = (id, v) => { if (!(id in bm)) return; bm[id] = v; save(); try { ui(); } catch (e) {} };   /* v18.3 · para la mezcla de MilkDrop */
+      return { get order() { return order; }, get op() { return op; }, isFront, z, ui, draw, setOp, setBm, save, reset };
     })();
     const LAYDRAW = {
       estilo: t => { if (window.MILK && MILK.on && params.shaderEnabled && params.layerShaderChk && MILK.draw(ctx, canvas.width, canvas.height)) return; renderProceduralShader(t); if (presetFade > 0) { ctx.fillStyle = `rgba(0,0,0,${presetFade})`; ctx.fillRect(0, 0, canvas.width, canvas.height); presetFade = Math.max(0, presetFade - 0.04); } },
@@ -4888,6 +4889,16 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
       let on = false, vis = null, list = [], bag = [], idx = -1, cur = '', loading = null, cv = null, linked = null, last = 0, onBeats = 0;
       const LS = 'VJSHOW_MILK_V1'; let st = {}; try { st = JSON.parse(localStorage.getItem(LS) || '{}') || {}; } catch (e) {}
       const save = () => { try { localStorage.setItem(LS, JSON.stringify({ on, cur })); } catch (e) {} };
+      /* v18.3 · AJUSTES DE MILKDROP (Josep): cuándo cambia y con qué fundido, sensibilidad, mezcla sobre las capas, bancos/favoritos/vetados, velocidad, brillo, resolución y FPS */
+      const CDEF = { mode: 'estilo', bars: 8, blend: 2, sens: 100, bank: 'all', fav: [], ban: [], speed: 100, bri: 100, res: 1280, fps: 60 };
+      let cfg = Object.assign({}, CDEF); try { Object.assign(cfg, JSON.parse(localStorage.getItem('VJSHOW_MILK_CFG') || '{}') || {}); } catch (e) {}
+      const csave = () => { try { localStorage.setItem('VJSHOW_MILK_CFG', JSON.stringify(cfg)); } catch (e) {} };
+      const auth = n => String(n).split(' - ')[0].split(/[,+&]| and /)[0].trim().toLowerCase().replace(/^_/, '');
+      const pool = () => { const all = list.map((_, k) => k).filter(k => !cfg.ban.includes(list[k][0])); let r = all;
+        if (cfg.bank === 'fav') r = all.filter(k => cfg.fav.includes(list[k][0])); else if (cfg.bank === 'otros') r = all.filter(k => !['martin', 'flexi', 'geiss'].includes(auth(list[k][0]))); else if (cfg.bank !== 'all') r = all.filter(k => auth(list[k][0]) === cfg.bank);
+        return r.length ? r : (all.length ? all : list.map((_, k) => k)); };
+      const blendS = () => cfg.blend > 0 ? cfg.blend * 60 / Math.max(60, Math.min(200, params.bpm || 120)) : 0;
+      let gn = null, tPrev = 0, skip = 0, dropN = 0;
       const ld = u => new Promise((res, rej) => { if (document.querySelector(`script[src="${u}"]`)) return res(); const sc = document.createElement('script'); sc.src = u; sc.onload = res; sc.onerror = () => rej(new Error(u)); document.head.appendChild(sc); });
       const short = n => String(n || '').replace(/\s*\(.*?\)\s*/g, ' ').replace(/\s+-\s+/g, ' · ').trim().slice(0, 60);
       function ui() { document.body.classList.toggle('milkon', on); const t = document.getElementById('milkOn'); if (t) t.checked = on; const n = document.getElementById('milkName'); if (n) n.textContent = on ? (cur ? short(cur) : (loading ? '…' : '—')) : '—'; document.querySelectorAll('.milkbtn').forEach(b => b.disabled = !on); }
@@ -4902,9 +4913,9 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
           vis = bc.createVisualizer(audioCtx, cv, { width: 960, height: 540, pixelRatio: 1, textureRatio: 1 });
         })().catch(e => { loading = null; throw e; });
         await loading; return true; }
-      function link() { if (vis && analyser && linked !== analyser) { try { vis.connectAudio(analyser); linked = analyser; } catch (e) {} } }
-      function pick(i, blend) { if (!vis || !list.length) return; idx = (i + list.length) % list.length; cur = list[idx][0]; try { vis.loadPreset(list[idx][1], blend === undefined ? 2.5 : blend); } catch (e) {} save(); ui(); try { showToast('MilkDrop: ' + short(cur)); } catch (e) {} }
-      function next() { if (!bag.length) { bag = list.map((_, k) => k).filter(k => k !== idx); for (let k = bag.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [bag[k], bag[j]] = [bag[j], bag[k]]; } } pick(bag.pop()); }
+      function link() { if (vis && analyser && linked !== analyser) { try { gn = audioCtx.createGain(); analyser.connect(gn); vis.connectAudio(gn); linked = analyser; } catch (e) { try { vis.connectAudio(analyser); linked = analyser; } catch (_) {} } } if (gn) gn.gain.value = cfg.sens / 100; }
+      function pick(i, blend) { if (!vis || !list.length) return; idx = (i + list.length) % list.length; cur = list[idx][0]; try { vis.loadPreset(list[idx][1], blend === undefined ? blendS() : blend); } catch (e) {} save(); ui(); try { showToast('MilkDrop: ' + short(cur)); } catch (e) {} }
+      function next() { const P = pool(); bag = bag.filter(k => P.includes(k)); if (!bag.length) { bag = P.filter(k => k !== idx); if (!bag.length) bag = P.slice(); for (let k = bag.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [bag[k], bag[j]] = [bag[j], bag[k]]; } } pick(bag.pop()); }
       async function set(v) {
         on = !!v; ui(); save();
         if (on) { try { await boot(); link(); if (!cur || idx < 0) { const k = list.findIndex(x => x[0] === st.cur); k >= 0 ? pick(k, 0) : next(); } if (!params.shaderEnabled) { const t = document.getElementById('shaderEnabled'); if (t && !t.checked) t.click(); } } catch (e) { on = false; ui(); save(); try { showToast('MilkDrop necesita WebGL 2 (Chrome o Edge al día)'); } catch (_) {} } }
@@ -4912,16 +4923,65 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
       let lastP = null, lastN = '', tN = 0;
       function draw(c, w, h) {
         if (!vis) return false; link();
-        if (params.shaderPreset !== lastP) { const first = lastP === null; lastP = params.shaderPreset; if (!first) next(); }
-        { const nw = performance.now(); if (cur !== lastN) { lastN = cur; tN = nw; } else if (nw - tN > 30000) { tN = nw; next(); } }   // v15.1 · aleatorio propio: sin otros cambios, otro preset cada 30 s   // v14.9 · cualquier cambio de estilo (AUTO, DROP, pulsos, secuencia) salta al preset MilkDrop siguiente
-        const tw = Math.min(1280, w), th = Math.round(tw * h / Math.max(1, w)); if (cv.width !== tw || cv.height !== th) { cv.width = tw; cv.height = th; try { vis.setRendererSize(tw, th); } catch (e) {} }
-        try { vis.render(); } catch (e) { return false; }
-        c.drawImage(cv, 0, 0, w, h); return true; }
+        if (params.shaderPreset !== lastP) { const first = lastP === null; lastP = params.shaderPreset; if (!first && cfg.mode === 'estilo') next(); }
+        { const nw = performance.now(); if (cur !== lastN) { lastN = cur; tN = nw; }
+          else if (cfg.mode === 'estilo' && nw - tN > 30000) { tN = nw; next(); }
+          else if (cfg.mode === 'bars' && nw - tN > cfg.bars * 4 * 60000 / Math.max(60, Math.min(200, params.bpm || 120))) { tN = nw; next(); } }
+        { const ev = window.__v8ev || []; if (ev.length !== dropN) { const nv = ev.slice(dropN); dropN = ev.length; if (cfg.mode === 'drops' && nv.includes('drop')) next(); } }
+        if (cfg.fps < 60 && cv.width && (skip = (skip + 1) % Math.round(60 / cfg.fps))) { put(c, w, h); return true; }   // v15.1 · aleatorio propio: sin otros cambios, otro preset cada 30 s   // v14.9 · cualquier cambio de estilo (AUTO, DROP, pulsos, secuencia) salta al preset MilkDrop siguiente
+        const tw = Math.min(cfg.res, w), th = Math.round(tw * h / Math.max(1, w)); if (cv.width !== tw || cv.height !== th) { cv.width = tw; cv.height = th; try { vis.setRendererSize(tw, th); } catch (e) {} }
+        { const nw = performance.now(), dt = tPrev ? Math.min(.1, (nw - tPrev) / 1000) : 1 / 60; tPrev = nw; try { vis.render(cfg.speed !== 100 ? { elapsedTime: dt * cfg.speed / 100 } : undefined); } catch (e) { return false; } }
+        put(c, w, h); return true; }
+      function put(c, w, h) { if (cfg.bri !== 100) { c.save(); c.filter = 'brightness(' + cfg.bri / 100 + ')'; c.drawImage(cv, 0, 0, w, h); c.restore(); } else c.drawImage(cv, 0, 0, w, h); }
       document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.shader-btn') && on) set(false); }, true);
       document.addEventListener('change', e => { if (e.target && e.target.id === 'milkOn') set(e.target.checked); });
       document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('#milkPrev, #milkNext'); if (!b || !on) return; b.id === 'milkNext' ? next() : pick(idx - 1); });
       if (st.on) setTimeout(() => set(true), 1200);
-      return { get on() { return on; }, set, next, prev: () => pick(idx - 1), draw, ui, get name() { return cur; } };
+      /* ---- panel de ajustes de MilkDrop ---- */
+      const AUT = [['all', 'Todos'], ['fav', '★ Favoritos'], ['martin', 'Martin'], ['flexi', 'Flexi'], ['geiss', 'Geiss'], ['otros', 'Otros autores']];
+      function cui() { const g = document; if (!document.getElementById('milkCfg')) return; const v = (id, x) => { const e = g.querySelector('#' + id); if (e && document.activeElement !== e) e.value = x; if (e && e.type === 'range') e.style.setProperty('--v', ((x - e.min) / (e.max - e.min)).toFixed(3)); };
+        v('mkMode', cfg.mode); v('mkBars', cfg.bars); v('mkBlend', cfg.blend); v('mkSens', cfg.sens); v('mkBank', cfg.bank); v('mkSpeed', cfg.speed); v('mkBri', cfg.bri); v('mkRes', cfg.res); v('mkFps', cfg.fps);
+        const t = (id, x) => { const e = g.querySelector('#' + id); if (e) e.textContent = x; }; t('mkSensV', cfg.sens + ' %'); t('mkSpeedV', cfg.speed + ' %'); t('mkBriV', cfg.bri + ' %');
+        const br = g.querySelector('#mkBarsRow'); if (br) br.style.display = cfg.mode === 'bars' ? '' : 'none';
+        const fb = g.querySelector('#mkFav'); if (fb) fb.classList.toggle('on', !!cur && cfg.fav.includes(cur));
+        t('mkInfo', T8('Favoritos') + ': ' + cfg.fav.length + ' · ' + T8('Vetados') + ': ' + cfg.ban.length + ' · ' + T8('En el banco') + ': ' + (list.length ? pool().length : '—'));
+        try { const [o, b] = window.__LAYOP('estilo'); v('mkMix', b); v('mkOp', Math.round(o * 100)); t('mkOpV', Math.round(o * 100) + ' %'); } catch (e) {} }
+      function mkui() { const card = document.querySelector('.milkcard'); if (!card || document.getElementById('milkCfg')) return;
+        const sel = (id, opts) => `<select id="${id}" class="tv-focusable">${opts.map(([v, n]) => `<option value="${v}">${n}</option>`).join('')}</select>`;
+        const sl = (id, lab, mn, mx, st) => `<label class="fld"><span>${lab} <b id="${id}V" data-noi18n></b></span><input type="range" id="${id}" min="${mn}" max="${mx}" step="${st}" class="tv-focusable"></label>`;
+        let d = document.createElement('div'); d.className = 'card milkcfg';
+        d.innerHTML = '<div class="ttl"><span>MilkDrop · ajustes</span><button type="button" class="btn tv-focusable mkrst" id="mkReset"><span>↺ Restablecer</span></button></div>'
+          + '<div class="mkgrid"><div class="mkg"><div class="mkh">Ritmo</div>'
+          + '<label class="fld"><span>Cambiar de preset</span>' + sel('mkMode', [['estilo', 'Con el estilo y cada 30 s'], ['bars', 'Cada N compases'], ['drops', 'En cada drop'], ['manual', 'Solo a mano']]) + '</label>'
+          + '<label class="fld" id="mkBarsRow"><span>Compases</span>' + sel('mkBars', [[4, '4 compases'], [8, '8 compases'], [16, '16 compases'], [32, '32 compases']]) + '</label>'
+          + '<label class="fld"><span>Transición</span>' + sel('mkBlend', [[0, 'Corte'], [1, 'Fundido de 1 pulso'], [2, 'Fundido de 2 pulsos'], [4, 'Fundido de 4 pulsos'], [8, 'Fundido de 8 pulsos']]) + '</label>'
+          + sl('mkSens', 'Sensibilidad al audio', 25, 300, 5) + '</div>'
+          + '<div class="mkg"><div class="mkh">Mezcla con las capas</div>'
+          + '<label class="fld"><span>Modo de mezcla</span>' + sel('mkMix', [['source-over', 'Normal (tapa lo de debajo)'], ['screen', 'Pantalla (el negro se vuelve transparente)'], ['lighter', 'Suma (más luz)'], ['overlay', 'Superponer'], ['multiply', 'Multiplicar (oscurece)'], ['difference', 'Diferencia']]) + '</label>'
+          + sl('mkOp', 'Opacidad de la capa', 0, 100, 1) + '</div></div>';
+        let d2 = document.createElement('div'); d2.className = 'card milkcfg';
+        d2.innerHTML = '<div class="ttl"><span>MilkDrop · presets e imagen</span></div><div class="mkgrid"><div class="mkg"><div class="mkh">Bancos de presets</div>'
+          + '<label class="fld"><span>Banco</span>' + sel('mkBank', AUT) + '</label>'
+          + '<div class="mkfb"><button type="button" class="btn tv-focusable" id="mkFav"><span>★ Favorito</span></button><button type="button" class="btn tv-focusable" id="mkBan"><span>✕ Vetar este</span></button><button type="button" class="btn tv-focusable" id="mkUnban"><span>Recuperar vetados</span></button></div><p class="hint" id="mkInfo" data-noi18n></p></div>'
+          + '<div class="mkg"><div class="mkh">Velocidad e imagen</div>' + sl('mkSpeed', 'Velocidad', 25, 200, 5) + sl('mkBri', 'Brillo', 50, 150, 5)
+          + '<label class="fld"><span>Resolución interna</span>' + sel('mkRes', [[640, '640 px (equipos lentos)'], [960, '960 px'], [1280, '1280 px'], [1920, '1920 px (Full HD)']]) + '</label>'
+          + '<label class="fld"><span>Fotogramas</span>' + sel('mkFps', [[60, '60 FPS'], [30, '30 FPS (ahorra)']]) + '</label></div></div>';
+        card.after(d); d.after(d2);
+        { const rst = d.querySelector('#mkReset'), cards = []; [...d.querySelectorAll('.mkg'), ...d2.querySelectorAll('.mkg')].forEach((g, i) => { const c = document.createElement('div'); c.className = 'card milkcfg'; if (i === 0) c.id = 'milkCfg'; const h = g.querySelector('.mkh'); c.innerHTML = '<div class="ttl"><span>MilkDrop · ' + h.textContent.toLowerCase() + '</span></div>'; h.remove(); g.classList.add('mkg1'); c.appendChild(g); if (i === 0) c.querySelector('.ttl').appendChild(rst); cards.push(c); });
+          (cards.reduce((p, c) => (p.after(c), c), card)); d.remove(); d2.remove(); d = cards[0]; d2 = cards[1]; var _cards = cards; }   /* v18.3 · una tarjeta por grupo: caben en las columnas sin partirse */
+        const num = ['bars', 'blend', 'sens', 'speed', 'bri', 'res', 'fps'];
+        _cards.forEach(d => {
+        d.addEventListener('input', e => { const id = e.target.id; if (id === 'mkOp') { try { LAY.setOp('estilo', e.target.value / 100); LAY.save(); } catch (x) {} cui(); return; } const k = { mkSens: 'sens', mkSpeed: 'speed', mkBri: 'bri' }[id]; if (k) { cfg[k] = +e.target.value; csave(); link(); cui(); } });
+        d.addEventListener('change', e => { const id = e.target.id; if (id === 'mkMix') { try { LAY.setBm('estilo', e.target.value); } catch (x) {} cui(); return; }
+          const k = { mkMode: 'mode', mkBars: 'bars', mkBlend: 'blend', mkBank: 'bank', mkRes: 'res', mkFps: 'fps' }[id]; if (!k) return; cfg[k] = num.includes(k) ? +e.target.value : e.target.value; csave(); if (k === 'bank') { bag = []; if (on && vis) next(); } tN = performance.now(); cui(); });
+        d.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return;
+          if (b.id === 'mkReset') { cfg = Object.assign({}, CDEF, { fav: cfg.fav, ban: cfg.ban }); csave(); link(); try { LAY.setBm('estilo', 'source-over'); LAY.setOp('estilo', 1); LAY.save(); } catch (x) {} cui(); showToast(T8('Ajustes de MilkDrop restablecidos')); }
+          else if (b.id === 'mkFav') { if (!cur) return; const i = cfg.fav.indexOf(cur); i >= 0 ? cfg.fav.splice(i, 1) : cfg.fav.push(cur); csave(); cui(); showToast((i >= 0 ? '☆ ' : '★ ') + short(cur)); }
+          else if (b.id === 'mkBan') { if (!cur || !on) return; cfg.ban.push(cur); cfg.fav = cfg.fav.filter(x => x !== cur); csave(); showToast('✕ ' + short(cur)); next(); cui(); }
+          else if (b.id === 'mkUnban') { cfg.ban = []; csave(); bag = []; cui(); showToast(T8('Vetados recuperados')); } }); });
+        cui(); }
+      setTimeout(mkui, 900); setInterval(cui, 2000);
+      return { get on() { return on; }, set, next, prev: () => pick(idx - 1), draw, ui, get name() { return cur; }, get cfg() { return cfg; }, cui, pool: () => pool().length };
     })();
 
     /* v16.2 · EFECTOS ISF (formato abierto de VIDVOX; 79 efectos oficiales de vidvox/ISF-Files, licencia MIT, en isf/). Motor propio mínimo: una pasada, entrada inputImage */
@@ -8954,7 +9014,12 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
       ['pointerdown', 'keydown', 'focusin'].forEach(t => mx.addEventListener(t, e => { const r = e.target.closest && e.target.closest('input[type=range]'); if (r) r.__lv = r.value; }, true));
       const back = e => { const r = e.target; if (!e.isTrusted || !r.matches || !r.matches('input[type=range]') || !lk(r)) return; if (r.__lv !== undefined) r.value = r.__lv; e.stopImmediatePropagation(); say(); };
       mx.addEventListener('input', back, true); mx.addEventListener('change', back, true); })();
-    I18N.add([['Capa con candado: quítalo para cambiarla', 'Layer locked: unlock it to change it', 'Capa amb cadenat: treu-lo per canviar-la']]);
+    I18N.add([['Capa con candado: quítalo para cambiarla', 'Layer locked: unlock it to change it', 'Capa amb cadenat: treu-lo per canviar-la'],
+      ['MilkDrop · ajustes', 'MilkDrop · settings', 'MilkDrop · ajustos'], ['MilkDrop · ritmo', 'MilkDrop · rhythm', 'MilkDrop · ritme'], ['MilkDrop · mezcla con las capas', 'MilkDrop · blending with the layers', 'MilkDrop · mescla amb les capes'], ['MilkDrop · bancos de presets', 'MilkDrop · preset banks', 'MilkDrop · bancs de presets'], ['MilkDrop · velocidad e imagen', 'MilkDrop · speed and image', 'MilkDrop · velocitat i imatge'], ['Ritmo', 'Rhythm', 'Ritme'], ['Cambiar de preset', 'Change preset', 'Canvia de preset'], ['Con el estilo y cada 30 s', 'With the style and every 30 s', 'Amb l’estil i cada 30 s'], ['Cada N compases', 'Every N bars', 'Cada N compassos'], ['En cada drop', 'On every drop', 'A cada drop'], ['Solo a mano', 'Manual only', 'Només a mà'], ['Compases', 'Bars', 'Compassos'],
+      ['4 compases', '4 bars', '4 compassos'], ['8 compases', '8 bars', '8 compassos'], ['16 compases', '16 bars', '16 compassos'], ['32 compases', '32 bars', '32 compassos'], ['Fundido de 1 pulso', '1-beat crossfade', 'Fosa d’1 temps'], ['Fundido de 2 pulsos', '2-beat crossfade', 'Fosa de 2 temps'], ['Fundido de 4 pulsos', '4-beat crossfade', 'Fosa de 4 temps'], ['Fundido de 8 pulsos', '8-beat crossfade', 'Fosa de 8 temps'],
+      ['Sensibilidad al audio', 'Audio sensitivity', 'Sensibilitat a l’àudio'], ['Mezcla con las capas', 'Blending with the layers', 'Mescla amb les capes'], ['Modo de mezcla', 'Blend mode', 'Mode de mescla'], ['Normal (tapa lo de debajo)', 'Normal (covers what is below)', 'Normal (tapa el que hi ha a sota)'], ['Pantalla (el negro se vuelve transparente)', 'Screen (black becomes transparent)', 'Pantalla (el negre es torna transparent)'], ['Suma (más luz)', 'Add (more light)', 'Suma (més llum)'], ['Superponer', 'Overlay', 'Superposa'], ['Multiplicar (oscurece)', 'Multiply (darkens)', 'Multiplica (enfosqueix)'], ['Diferencia', 'Difference', 'Diferència'], ['Opacidad de la capa', 'Layer opacity', 'Opacitat de la capa'],
+      ['Bancos de presets', 'Preset banks', 'Bancs de presets'], ['Banco', 'Bank', 'Banc'], ['Todos', 'All', 'Tots'], ['★ Favoritos', '★ Favourites', '★ Preferits'], ['Otros autores', 'Other authors', 'Altres autors'], ['★ Favorito', '★ Favourite', '★ Preferit'], ['✕ Vetar este', '✕ Ban this one', '✕ Veta aquest'], ['Recuperar vetados', 'Restore banned', 'Recupera els vetats'], ['Favoritos', 'Favourites', 'Preferits'], ['Vetados', 'Banned', 'Vetats'], ['En el banco', 'In the bank', 'Al banc'],
+      ['Velocidad e imagen', 'Speed and image', 'Velocitat i imatge'], ['Brillo', 'Brightness', 'Brillantor'], ['Resolución interna', 'Internal resolution', 'Resolució interna'], ['640 px (equipos lentos)', '640 px (slow computers)', '640 px (equips lents)'], ['Fotogramas', 'Frame rate', 'Fotogrames'], ['30 FPS (ahorra)', '30 FPS (saves power)', '30 FPS (estalvia)'], ['Ajustes de MilkDrop restablecidos', 'MilkDrop settings reset', 'Ajustos de MilkDrop restablerts'], ['Vetados recuperados', 'Banned presets restored', 'Vetats recuperats']]);
 
     /* ---------- CAPA LOGO: PNG/SVG fijo encima de todo (posición en 9 puntos, tamaño, opacidad, latido) ---------- */
     const LOGO = (() => {
