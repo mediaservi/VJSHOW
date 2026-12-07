@@ -2,7 +2,7 @@
 
 Visuales reactivos a la música en el navegador, para fiestas, eventos y salas, en cualquier tele, proyector o pantalla LED por HDMI.
 
-**Web:** https://vjshow.mediaservi.com · **Versión actual:** v20.3 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://vjshow.mediaservi.com · **Versión actual:** v20.4 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Capas reactivas al audio en tiempo real (micrófono o entrada del sistema), sin enviar el audio a ningún servidor.
@@ -13,9 +13,8 @@ Visuales reactivos a la música en el navegador, para fiestas, eventos y salas, 
 
 Requisitos: ordenador con Chrome o Edge al día, 8 GB de RAM y gráfica con WebGL 2.
 
-## Cambios de la versión actual (v20.3)
-- Textos del repositorio y comentarios del código más breves.
-- El importador de luces se rotula de forma genérica.
+## Cambios de la versión actual (v20.4)
+- El archivo de show ya no guarda el código del mando del móvil ni lo acepta al importar: quien reciba el archivo no puede entrar en la pantalla como jugador.
 
 Versiones anteriores: [`CHANGELOG.md`](CHANGELOG.md).
 

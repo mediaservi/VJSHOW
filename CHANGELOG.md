@@ -1,5 +1,8 @@
 # VJSHOW · historial de cambios
 
+## v20.4
+- El archivo de show ya no guarda el código del mando ni lo acepta al importar.
+
 ## v20.3
 - Textos del repositorio y comentarios más breves; importador de luces con rótulo genérico.
 
