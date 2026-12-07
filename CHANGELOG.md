@@ -1,0 +1,19 @@
+# VJSHOW · historial de cambios
+
+## v20.3
+- Textos del repositorio y comentarios más breves; importador de luces con rótulo genérico.
+
+## v20.2
+- El envío de la cámara desde el móvil se verifica con un código.
+
+## v20.1
+- Control desde el móvil cifrado y firmado.
+
+## v20.0
+- Lienzo único sin compresión, pie visible y primera visita más ligera.
+
+## v19.0 – v19.9
+- Asistentes paso a paso, capa de shaders ISF, previo y LIVE con T-bar, y pie en tres idiomas.
+
+## v1.0 – v18.9
+- Primeras versiones: capas reactivas, MilkDrop, multipantalla, el móvil como rack y modo feria sin conexión.
