@@ -1,5 +1,8 @@
 # VJSHOW · historial de cambios
 
+## v20.5
+- Fallos y contador con número de un solo uso para los topes contra abusos.
+
 ## v20.4
 - El archivo de show ya no guarda el código del mando ni lo acepta al importar.
 
