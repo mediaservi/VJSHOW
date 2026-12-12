@@ -1,5 +1,8 @@
 # VJSHOW · historial de cambios
 
+## v20.6
+- Página `/que-es.html` con el texto de la herramienta para buscadores, enlazada desde la ventana de información; `sitemap.xml` y `robots.txt` nuevos.
+
 ## v20.5
 - Fallos y contador con número de un solo uso para los topes contra abusos.
 
