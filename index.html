@@ -4016,7 +4016,7 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
       if (pipOn) { isPipMinimized = false; document.getElementById('pipCanvasBox').style.display = 'block'; }
     }
 
-    const APP_VERSION = '20.6';
+    const APP_VERSION = '20.7';
     const APP_HOME = ES_MSG ? URL_MSGAME : URL_VJSHOW;
     /* v15.4 · AUTO va junto a LIVE, a su izquierda: las teclas cuadradas quedan agrupadas */
     (() => { const a = document.getElementById('btnAuto'), l = document.getElementById('btnHideHUD'); if (a && l && l.parentElement) l.before(a); })();
@@ -5002,7 +5002,8 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
         if (cfg.bank === 'fav') r = all.filter(k => cfg.fav.includes(list[k][0])); else if (cfg.bank === 'otros') r = all.filter(k => !['martin', 'flexi', 'geiss'].includes(auth(list[k][0]))); else if (cfg.bank !== 'all') r = all.filter(k => auth(list[k][0]) === cfg.bank);
         return r.length ? r : (all.length ? all : list.map((_, k) => k)); };
       const blendS = () => cfg.blend > 0 ? cfg.blend * 60 / Math.max(60, Math.min(200, params.bpm || 120)) : 0;
-      let gn = null, tPrev = 0, skip = 0, dropN = 0;
+      let gn = null, tPrev = 0, skip = 0, dropN = 0, lost = false;   /* v20.7 · si el navegador pierde el contexto WebGL: se pinta el estilo normal y MilkDrop se rehace solo (sin pantalla en negro) */
+      function recover() { lost = false; vis = null; loading = null; linked = null; try { if (gn) gn.disconnect(); } catch (x) {} gn = null; if (on) boot().then(() => { link(); if (idx >= 0 && list[idx]) try { vis.loadPreset(list[idx][1], 0); } catch (x) {} }).catch(() => {}); }
       const ld = u => new Promise((res, rej) => { if (document.querySelector(`script[src="${u}"]`)) return res(); const sc = document.createElement('script'); sc.src = u; sc.onload = res; sc.onerror = () => rej(new Error(u)); document.head.appendChild(sc); });
       const short = n => String(n || '').replace(/\s*\(.*?\)\s*/g, ' ').replace(/\s+-\s+/g, ' · ').trim().slice(0, 60);
       function ui() { document.body.classList.toggle('milkon', on); const t = document.getElementById('milkOn'); if (t) t.checked = on; const n = document.getElementById('milkName'); if (n) n.textContent = on ? (cur ? short(cur) : (loading ? '…' : '—')) : '—'; document.querySelectorAll('.milkbtn').forEach(b => b.disabled = !on); }
@@ -5014,6 +5015,7 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
           const P = bp.getPresets(); list = Object.keys(P).map(k => [k, P[k]]);
           if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
           cv = document.createElement('canvas'); cv.width = 960; cv.height = 540;
+          { const c0 = cv; c0.addEventListener('webglcontextlost', e => { e.preventDefault(); if (c0 !== cv) return; lost = true; setTimeout(() => { if (lost && c0 === cv) recover(); }, 4000); }); c0.addEventListener('webglcontextrestored', () => { if (c0 === cv && lost) recover(); }); }
           vis = bc.createVisualizer(audioCtx, cv, { width: 960, height: 540, pixelRatio: 1, textureRatio: 1 });
         })().catch(e => { loading = null; throw e; });
         await loading; return true; }
@@ -5026,7 +5028,7 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
         ui(); }
       let lastP = null, lastN = '', tN = 0;
       function draw(c, w, h) {
-        if (!vis) return false; link();
+        if (!vis || lost) return false; link();
         if (params.shaderPreset !== lastP) { const first = lastP === null; lastP = params.shaderPreset; if (!first && cfg.mode === 'estilo') next(); }
         { const nw = performance.now(); if (cur !== lastN) { lastN = cur; tN = nw; }
           else if (cfg.mode === 'estilo' && nw - tN > 30000) { tN = nw; next(); }
@@ -5091,6 +5093,7 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
     /* v16.2 · EFECTOS ISF (formato abierto de VIDVOX; 79 efectos oficiales de vidvox/ISF-Files, licencia MIT, en isf/). Motor propio mínimo: una pasada, entrada inputImage */
     const ISFX = window.ISFX = (() => {
       let on = false, list = [], idx = -1, gl = null, cv = null, prog = null, tex = null, buf = null, U = {}, meta = null, t0 = performance.now(), lastP = null, fr = 0, react = true, auto = true;
+      let lost = false;   /* v20.7 · pérdida de contexto WebGL: la imagen pasa sin efecto y el efecto se recompila solo */
       const LS = 'VJSHOW_ISF_V1'; let st = {}; try { st = JSON.parse(localStorage.getItem(LS) || '{}') || {}; } catch (e) {} if (st.react === false) react = false; if (st.auto === false) auto = false;
       const save = () => { try { localStorage.setItem(LS, JSON.stringify({ on, i: idx, react, auto })); } catch (e) {} };
       const VS = 'attribute vec2 p; varying vec2 isf_FragNormCoord; void main(){ isf_FragNormCoord = p * .5 + .5; gl_Position = vec4(p, 0., 1.); }';
@@ -5098,6 +5101,8 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
           + '#define vv_FragNormCoord isf_FragNormCoord\n#define IMG_NORM_PIXEL(i,c) texture2D(i,c)\n#define IMG_PIXEL(i,c) texture2D(i,(c)/RENDERSIZE)\n#define IMG_THIS_NORM_PIXEL(i) texture2D(i,isf_FragNormCoord)\n#define IMG_THIS_PIXEL(i) texture2D(i,isf_FragNormCoord)\n#define IMG_SIZE(i) RENDERSIZE\n';
         (m.INPUTS || []).forEach(i => { const t = { float: 'float', bool: 'bool', event: 'bool', long: 'int', color: 'vec4', point2D: 'vec2' }[i.TYPE]; if (t) h += 'uniform ' + t + ' ' + i.NAME + ';\n'; }); return h; }
       function boot() { if (gl) return true; cv = document.createElement('canvas'); gl = cv.getContext('webgl', { premultipliedAlpha: false, preserveDrawingBuffer: true }); if (!gl) return false;
+        { const c0 = cv, rec = () => { if (c0 !== cv || !lost) return; lost = false; gl = null; prog = null; tex = null; buf = null; Object.keys(cache).forEach(k => delete cache[k]); if (on && idx >= 0 && boot()) load(idx); };
+          c0.addEventListener('webglcontextlost', e => { e.preventDefault(); if (c0 === cv) { lost = true; setTimeout(rec, 4000); } }); c0.addEventListener('webglcontextrestored', rec); }
         buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
         tex = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tex); [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE)); [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach(k => gl.texParameteri(gl.TEXTURE_2D, k, gl.LINEAR)); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, true); return true; }
       function compile(src) { const sh = (t, c) => { const o = gl.createShader(t); gl.shaderSource(o, c); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
@@ -5118,7 +5123,7 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
           else if (i.TYPE === 'long') gl.uniform1i(l, d !== undefined ? d : ((i.VALUES || [0])[0]));
           else if (i.TYPE === 'color') gl.uniform4fv(l, d || [1, 1, 1, 1]);
           else if (i.TYPE === 'point2D') { const v = d || [.5, .5]; gl.uniform2f(l, v[0] <= 1 && v[1] <= 1 ? v[0] * cv.width : v[0], v[0] <= 1 && v[1] <= 1 ? v[1] * cv.height : v[1]); } }); }
-      function apply(src, c, time) { if (!prog || !gl) return;
+      function apply(src, c, time) { if (!prog || !gl || lost) return;
         if (params.shaderPreset !== lastP) { const first = lastP === null; lastP = params.shaderPreset; if (!first && auto) rnd(); }
         const w = Math.min(1280, src.width), h = Math.round(w * src.height / Math.max(1, src.width)); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
         try { gl.viewport(0, 0, w, h); gl.useProgram(prog); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
@@ -10018,7 +10023,13 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
       const save = () => { try { localStorage.setItem(LS, JSON.stringify({ on, n: list[idx] ? list[idx].n : '', cfg, fxOn })); } catch (e) {} };
       function loadLib() { if (window.interactiveShaderFormat) return Promise.resolve(true); if (lib) return lib;
         lib = new Promise(res => { const s = document.createElement('script'); s.src = 'lib/isf.min.js'; s.onload = () => res(!!window.interactiveShaderFormat); s.onerror = () => { lib = null; res(false); }; document.head.appendChild(s); }); return lib; }
-      function mkGL() { const c = document.createElement('canvas'); c.width = 960; c.height = 540; const g = c.getContext('webgl', { premultipliedAlpha: false, preserveDrawingBuffer: true, alpha: false }); return g ? [c, g] : [null, null]; }
+      /* v20.7 · pérdida de contexto WebGL (gráfica reiniciada, demasiados contextos…): se pinta sin el generador/efecto y se rehacen solos, nunca pantalla en negro */
+      let gLost = false, fLost = false;
+      function recoverG(fxk) { if (fxk) { fLost = false; fxR = null; [fxCv, fxGl] = mkGL(true); if (fxGl && fxOn && fx) setFx(fx.n, fx.src, true); } else { gLost = false; R = null; [cv, gl] = mkGL(); if (gl && on && idx >= 0) load(idx); } }
+      function mkGL(fxk) { const c = document.createElement('canvas'); c.width = 960; c.height = 540; const g = c.getContext('webgl', { premultipliedAlpha: false, preserveDrawingBuffer: true, alpha: false });
+        if (g) { const mine = () => c === (fxk ? fxCv : cv), isLost = () => fxk ? fLost : gLost, rec = () => { if (mine() && isLost()) recoverG(fxk); };
+          c.addEventListener('webglcontextlost', e => { e.preventDefault(); if (!mine()) return; if (fxk) fLost = true; else gLost = true; setTimeout(rec, 4000); }); c.addEventListener('webglcontextrestored', rec); }
+        return g ? [c, g] : [null, null]; }
       const meta = src => { try { return JSON.parse(src.match(/\/\*\s*(\{[\s\S]*?\})\s*\*\//)[1]); } catch (e) { return null; } };
       const isFx = md => !!(md && (md.INPUTS || []).some(i => i.TYPE === 'image' && /inputImage/.test(i.NAME)));
       /* qué control mueve el ritmo: los nombres de los controles dicen qué hacen */
@@ -10061,16 +10072,16 @@ Welcome to the Klub</textarea></label><div class="row"><button id="btnTxtFile" c
             else if (o.r === 'PULSO') v = lo + ((dd - lo) + beats * (hi - lo) * .137) % (hi - lo || 1);
             else if (o.r === 'BPM') v = lo + ((dd - lo) / ((hi - lo) || 1) + T * .04) % 1 * (hi - lo); }
           o.v = v; r.setValue(i.NAME, v); }); }
-      function draw(c, W, H) { if (!on || !R || !gl) return false;
+      function draw(c, W, H) { if (!on || !R || !gl || gLost) return false;
         if (window.MILK && MILK.on) { if (!lastMilk) { lastMilk = true; set(false); return false; } } lastMilk = !!(window.MILK && MILK.on);
         if (params.shaderPreset !== lastP) { const first = lastP === null; lastP = params.shaderPreset; if (!first && cfg.auto) pick(Math.floor(Math.random() * list.length)); }
         const w = Math.min(960, W), h = Math.max(1, Math.round(w * H / Math.max(1, W))); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
         try { drive(w, h); R.draw(cv); c.drawImage(cv, 0, 0, W, H); return true; } catch (e) { return false; } }
       /* efecto ISF cargado por el usuario: se aplica a toda la imagen final, con la librería (admite varias pasadas) */
-      async function setFx(n, s, quiet) { if (!(await loadLib())) return false; if (!fxGl) { [fxCv, fxGl] = mkGL(); if (!fxGl) return false; }
+      async function setFx(n, s, quiet) { if (!(await loadLib())) return false; if (!fxGl) { [fxCv, fxGl] = mkGL(true); if (!fxGl) return false; }
         try { const r = new interactiveShaderFormat.Renderer(fxGl); r.loadSource(s); if (!r.valid) throw new Error(String(r.error || 'ISF')); useTime(r); fxR = r; fx = { n, src: s }; fxOn = true;
           try { localStorage.setItem(LSU + '_FX', JSON.stringify(fx)); } catch (e) {} save(); ui(); if (!quiet) try { showToast(T8('Efecto ISF cargado') + ': ' + n); } catch (e) {} return true; } catch (e) { if (!quiet) try { showToast(T8('Este .fs no funciona') + ': ' + String(e.message || e).slice(0, 80)); } catch (x) {} return false; } }
-      function post(c, x) { if (!fxOn || !fxR) return; const w = Math.min(1280, c.width), h = Math.round(w * c.height / Math.max(1, c.width)); if (fxCv.width !== w || fxCv.height !== h) { fxCv.width = w; fxCv.height = h; }
+      function post(c, x) { if (!fxOn || !fxR || fLost) return; const w = Math.min(1280, c.width), h = Math.round(w * c.height / Math.max(1, c.width)); if (fxCv.width !== w || fxCv.height !== h) { fxCv.width = w; fxCv.height = h; }
         try { if (fxR.uniforms.inputImage) fxR.setValue('inputImage', c); (fxR.model.inputs || []).forEach(i => { if (i.TYPE === 'event' && fxR.uniforms[i.NAME]) fxR.setValue(i.NAME, !!audioMetrics.beatHit); }); fxR.draw(fxCv); x.save(); x.globalAlpha = 1; x.globalCompositeOperation = 'source-over'; x.drawImage(fxCv, 0, 0, c.width, c.height); x.restore(); } catch (e) {} }
       async function loadFile(f) { if (!f) return; let s = ''; try { s = await f.text(); } catch (e) { return; } const md = meta(s), n = (f.name || 'shader').replace(/\.(fs|frag|glsl|txt)$/i, '').slice(0, 40);
         if (!md) { try { showToast(T8('Este .fs no funciona') + ': ' + T8('falta la cabecera JSON de ISF')); } catch (e) {} return; }

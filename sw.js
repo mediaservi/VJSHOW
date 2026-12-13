@@ -1,5 +1,5 @@
 /* VJSHOW · service worker del «modo feria»: guarda la app, las imágenes, las fuentes y las librerías para usarla sin internet */
-const CACHE = 'vjshow-feria-v20.6';   // v20.6
+const CACHE = 'vjshow-feria-v20.7';   // v20.7
 const CDN = /(^|\.)(fonts\.googleapis\.com|fonts\.gstatic\.com|unpkg\.com|cdnjs\.cloudflare\.com)$/;
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('vjshow-feria-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));   // v15.9 · se borran las copias de versiones anteriores
@@ -7,7 +7,8 @@ self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Prom
 const SIN = { cache: 'no-cache', credentials: 'same-origin' };
 /* v20.0 · en la primera visita la app vuelve a pedir lo ya cargado para guardarlo (cache: 'force-cache'): se toma de la caché del navegador, sin bajarlo otra vez */
 const MODO = r => r.cache === 'force-cache' ? { cache: 'force-cache', credentials: 'same-origin' } : SIN;
-const put = (req, res) => caches.open(CACHE).then(c => c.put(req, res)).catch(() => {});
+/* v20.7 · la comprobación de versión pide index.html?v=<hora> cada 2 min: se guarda siempre bajo la misma clave (sin ?v=) para que la caché no crezca */
+const put = (req, res) => { try { const u = new URL(req.url); if (u.origin === self.location.origin && u.search && /\/$|\.html$/.test(u.pathname)) { u.search = ''; req = new Request(u.href); } } catch (x) {} return caches.open(CACHE).then(c => c.put(req, res)).catch(() => {}); };
 self.addEventListener('fetch', e => {
   const r = e.request; if (r.method !== 'GET') return;
   const u = new URL(r.url), same = u.origin === self.location.origin;

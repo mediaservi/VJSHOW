@@ -2,7 +2,7 @@
 
 Visuales reactivos a la música en el navegador, para fiestas, eventos y salas, en cualquier tele, proyector o pantalla LED por HDMI.
 
-**Web:** https://vjshow.mediaservi.com · **Versión actual:** v20.6 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://vjshow.mediaservi.com · **Versión actual:** v20.7 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Capas reactivas al audio en tiempo real (micrófono o entrada del sistema), sin enviar el audio a ningún servidor.
@@ -13,8 +13,9 @@ Visuales reactivos a la música en el navegador, para fiestas, eventos y salas, 
 
 Requisitos: ordenador con Chrome o Edge al día, 8 GB de RAM y gráfica con WebGL 2.
 
-## Cambios de la versión actual (v20.6)
-- Página `/que-es.html` con el texto de la herramienta para buscadores, enlazada desde la ventana de información; `sitemap.xml` y `robots.txt` nuevos.
+## Cambios de la versión actual (v20.7)
+- Si el navegador pierde el contexto WebGL, MilkDrop y los efectos ISF se rehacen solos y se pinta el estilo normal mientras tanto: sin pantalla en negro.
+- La caché del modo feria ya no crece con la comprobación de versión.
 
 Versiones anteriores: [`CHANGELOG.md`](CHANGELOG.md).
 

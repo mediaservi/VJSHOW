@@ -1,5 +1,9 @@
 # VJSHOW · historial de cambios
 
+## v20.7
+- Si el navegador pierde el contexto WebGL (gráfica reiniciada, demasiadas pestañas), MilkDrop y los efectos y generadores ISF se rehacen solos y mientras tanto se pinta el estilo normal: nunca pantalla en negro.
+- La caché del modo feria ya no crece: la comprobación de versión (cada 2 min) se guarda siempre bajo la misma clave.
+
 ## v20.6
 - Página `/que-es.html` con el texto de la herramienta para buscadores, enlazada desde la ventana de información; `sitemap.xml` y `robots.txt` nuevos.
 
